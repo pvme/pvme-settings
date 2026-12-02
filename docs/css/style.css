@@ -10,6 +10,140 @@
   padding: .25rem 0 1.5rem;
 }
 
+.emoji-filters {
+  display: grid;
+  grid-template-columns: 1.25fr 1.1fr 1fr 1fr 1.2fr;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.emoji-search-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content max-content;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: .5rem;
+  z-index: 1010;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #3a3e48;
+  border-radius: 1rem;
+  background: #20232a;
+  box-shadow: 0 .5rem 1.5rem #0004;
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+}
+.catalogue-search { border: 1px solid #555b66; border-radius: .6rem; background: #282c34; overflow: hidden; flex-wrap: nowrap; }
+.catalogue-search .form-control { min-width: 0; border: 0; background: transparent; padding: .65rem .5rem; }
+.catalogue-search .input-group-text { border: 0; background: transparent; }
+.catalogue-search .catalogue-counts { align-self: center; display: flex; gap: .3rem; padding: .15rem .6rem; margin-right: .5rem; border: 1px solid #626975; border-radius: 2rem; font-size: .875rem; white-space: nowrap; }
+.catalogue-search.input-group > .catalogue-counts { border-radius: 2rem; }
+.catalogue-search:focus-within { outline: 2px solid #92a3ff; outline-offset: 2px; }
+.catalogue-search .form-control:focus { box-shadow: none; }
+#emoji-results-summary { color: #b8bdc9; white-space: nowrap; }
+.emoji-advanced-search {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  height: 44px;
+  padding: .55rem .8rem;
+  border: 1px solid #555b66;
+  border-radius: .5rem;
+  background: transparent;
+  color: #d4d9e5;
+  font-size: .9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.emoji-advanced-search[aria-expanded="true"] .bi-chevron-down { transform: rotate(180deg); }
+.emoji-advanced-search[aria-expanded="true"] { background: #303b60; border-color: #7789da; color: #eff2ff; }
+.emoji-advanced-search:hover { background: #3c4a77; border-color: #aab8ff; }
+.emoji-advanced-search:focus-visible { outline: 3px solid #aab8ff; outline-offset: 3px; }
+.emoji-filter-panel { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
+.emoji-filter-panel[hidden] { display: none; }
+#emoji-filter-count { color: #c6b2ff; }
+
+.emoji-filters .form-label { font-size: .875rem; margin: 0; color: #b8bdc9; }
+.emoji-filters > div { min-width: 0; display: flex; align-items: center; gap: .35rem; padding-left: .65rem; border: 1px solid #555b66; border-radius: .5rem; }
+.emoji-filters .form-select { min-width: 0; border: 0; background-color: transparent; padding-left: .1rem; font-size: .875rem; }
+.emoji-filters > div:focus-within { outline: 2px solid #92a3ff; outline-offset: 2px; }
+.emoji-filters .form-select:focus { box-shadow: none; }
+
+.emoji-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+.emoji-results-toolbar > p { margin-right: auto; }
+.emoji-results-toolbar strong { color: #f0eff5; }
+.emoji-layout-toggle { display: flex; }
+.emoji-layout-toggle .btn { display: flex; align-items: center; gap: .5rem; height: 44px; padding: .55rem .8rem; font-size: .9375rem; font-weight: 600; color: #d4d9e5; border: 1px solid #555b66; border-radius: .5rem; }
+.emoji-layout-toggle .btn:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.emoji-layout-toggle .btn:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+.emoji-layout-toggle .btn.active { position: relative; color: #eff2ff; background: #303b60; border-color: #7789da; }
+.emoji-layout-toggle .btn:hover { background: #3c4a77; border-color: #aab8ff; }
+.emoji-layout-toggle .btn:focus-visible { outline: 3px solid #aab8ff; outline-offset: 3px; box-shadow: none; }
+.emoji-layout-toggle .bi { font-size: 1.25rem; line-height: 1; }
+@media (max-width: 1199px) {
+  .emoji-filter-panel { flex-wrap: wrap; }
+  .emoji-filters { flex-basis: 100%; }
+  .emoji-results-toolbar { margin-left: auto; }
+}
+@media (max-width: 767px) {
+  .emoji-search-toolbar { grid-template-columns: minmax(0, 1fr) max-content; gap: .75rem; }
+  .catalogue-search { grid-column: 1 / -1; }
+  .emoji-advanced-search { justify-self: start; }
+  .emoji-layout-toggle { justify-self: end; }
+  .emoji-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.emoji-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; align-items: start; }
+.emoji-card-grid[hidden] { display: none; }
+.emoji-card {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .875rem;
+  border: 1px solid #3a3e48;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #23262e, #1e2229);
+}
+.emoji-card:hover { border-color: #626b85; }
+.emoji-card-preview { display: grid; place-items: center; flex: 0 0 56px; height: 64px; border: 1px solid #3a3e48; border-radius: .8rem; background: #2c303a; }
+.emoji-card-preview img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.emoji-card-content { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.emoji-card h2 { font-size: 1rem; line-height: 1.4; font-weight: 650; margin: 0 0 .25rem; }
+.emoji-card button.copyable { display: inline; padding: 0; color: inherit; text-align: left; background: none; border: none; font: inherit; overflow-wrap: anywhere; }
+.emoji-card code { color: #ec8bc4; }
+.emoji-card details { margin-top: .6rem; font-size: .875rem; color: #b9c0cf; }
+.emoji-card summary { cursor: pointer; }
+.emoji-card-data { display: grid; gap: .4rem; padding-top: .6rem; margin-bottom: 0; }
+.emoji-card-data dt, .emoji-card-data dd { display: inline; margin: 0; }
+.emoji-card-data dt, .emoji-card-content > div > strong { font-weight: 700; color: #e3e7f0; }
+.emoji-card-actions { display: grid; gap: .5rem; margin-top: .75rem; padding-top: .65rem; border-top: 1px solid #3a3e48; }
+.emoji-card .emoji-card-actions button { color: #bac7ff; text-decoration: underline; text-underline-offset: .2rem; }
+@media (max-width: 1199px) { .emoji-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 991px) { .emoji-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .emoji-card { padding: 1rem; }
+  .emoji-results-toolbar { align-items: flex-start; }
+  .emoji-layout-toggle .btn span { display: none; }
+}
+@media (max-width: 575px) {
+  .emoji-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .emoji-search-toolbar { padding: .75rem; }
+  .emoji-results-toolbar { gap: .5rem; }
+  .emoji-results-toolbar > p { flex-basis: 100%; }
+  #clear-emoji-filters { margin-right: auto; }
+}
+
 #emoji-pagination-sentinel {
   display: block;
   height: 1px;
@@ -32,8 +166,7 @@ html {
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 1020;
   border-bottom: 1px solid #343540;
   background: #1a1b21;
@@ -41,7 +174,7 @@ html {
 
 .site-header-row {
   display: grid;
-  grid-template-columns: max-content minmax(260px, 480px) max-content;
+  grid-template-columns: max-content 1fr max-content;
   justify-content: space-between;
   align-items: center;
   gap: .75rem;

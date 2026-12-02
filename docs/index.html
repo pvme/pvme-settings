@@ -29,16 +29,6 @@
             <img width="42" height="42" src="https://pvme.io/assets/logo-no-bg.png" alt="PVME">
             <span>Settings</span>
           </a>
-          <div class="input-group header-search">
-            <input
-              type="text"
-              class="search form-control"
-              id="search-emojis"
-              placeholder="Search icons"
-              aria-label="Search icons"
-            >
-            <span class="input-group-text" id="count-emojis">0</span>
-          </div>
           <nav class="site-nav" aria-label="Settings navigation">
           <div class="nav nav-pills" role="tablist">
             <button
@@ -73,7 +63,34 @@
     <main class="container site-content">
       <div class="tab-content">
         <div class="tab-pane show active" id="nav-emojis">
-          <table id="table-emojis" class="table table-hover" style="table-layout: fixed;">
+          <section class="emoji-search-toolbar" aria-label="Search and filter icons">
+            <div class="input-group catalogue-search">
+              <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <input type="search" class="search form-control" id="search-emojis" placeholder="Search icons by name, ID or alias…" aria-label="Search icons" aria-describedby="emoji-search-help">
+              <span class="input-group-text catalogue-counts"><span id="count-emojis">0 icons</span><span aria-hidden="true"> · </span><span id="emoji-results-summary" role="status" aria-live="polite">0 shown</span></span>
+            </div>
+            <button id="toggle-emoji-filters" class="emoji-advanced-search" type="button" aria-expanded="false" aria-controls="emoji-filter-panel"><i class="bi bi-funnel" aria-hidden="true"></i>Advanced filters<span id="emoji-filter-count"></span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <div class="emoji-layout-toggle" role="group" aria-label="Icon layout">
+              <button id="emoji-layout-cards" type="button" class="btn active" aria-pressed="true" aria-label="Card layout" title="Card layout"><i class="bi bi-grid" aria-hidden="true"></i><span>Cards</span></button>
+              <button id="emoji-layout-rows" type="button" class="btn" aria-pressed="false" aria-label="Row layout" title="Row layout"><i class="bi bi-list" aria-hidden="true"></i><span>Rows</span></button>
+            </div>
+            <p id="emoji-search-help" class="visually-hidden">Search names, IDs, aliases, categories or preset data. All search words and filters are combined.</p>
+            <div id="emoji-filter-panel" class="emoji-filter-panel" hidden>
+              <div class="emoji-filters" aria-label="Filter icons">
+            <div><label for="filter-category" class="form-label">Category</label><select id="filter-category" class="form-select"><option value="">All categories</option></select></div>
+            <div><label for="filter-server" class="form-label">Server</label><select id="filter-server" class="form-select"><option value="">All servers</option></select></div>
+            <div><label for="filter-type" class="form-label">Type</label><select id="filter-type" class="form-select"><option value="">All types</option></select></div>
+            <div><label for="filter-slot" class="form-label">Slot</label><select id="filter-slot" class="form-select"><option value="">All slots</option></select></div>
+            <div><label for="filter-source" class="form-label">Images</label><select id="filter-source" class="form-select"><option value="">Any source</option><option value="discord">Discord</option><option value="pvme">PVME image</option><option value="both">Both sources</option><option value="discord-only">Discord only</option><option value="pvme-only">PVME image only</option></select></div>
+              </div>
+          <div class="emoji-results-toolbar">
+            <button id="clear-emoji-filters" type="button" class="btn btn-outline-secondary" aria-label="Clear search and filters">Clear</button>
+          </div>
+            </div>
+          </section>
+          <p id="emoji-empty" role="status" hidden>No icons match your search. Try fewer filters or clear the search.</p>
+          <div id="emoji-cards" class="emoji-card-grid"></div>
+          <table id="table-emojis" class="table table-hover" style="table-layout: fixed;" hidden>
             <thead>
               <tr>
                 <th width="30%">Identity</th>

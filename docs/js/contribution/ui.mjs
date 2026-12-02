@@ -182,7 +182,7 @@ function renderEditor() {
 }
 function matchingIcon(entry) { return entry.icon || state.catalogue.find(icon => icon.id === entry.id); }
 function iconImage(icon) { const image = element('img'); image.width = 28; image.height = 28; image.alt = ''; image.loading = 'lazy'; image.className = 'match-image icon-preview'; image.src = icon.image ? `https://img.pvme.io/images/${encodeURIComponent(icon.image)}` : `https://cdn.discordapp.com/emojis/${encodeURIComponent(icon.emoji_id)}.png`; return image; }
-function inspectMatch(icon) { bootstrap.Modal.getInstance($('contribution-modal'))?.hide(); new bootstrap.Tab($('emojis')).show(); $('search-emojis').value = icon.id; $('search-emojis').dispatchEvent(new Event('input', { bubbles: true })); }
+function inspectMatch(icon) { bootstrap.Modal.getInstance($('contribution-modal'))?.hide(); new bootstrap.Tab($('emojis')).show(); document.dispatchEvent(new Event('clear-emoji-filters')); $('search-emojis').value = icon.id; $('search-emojis').dispatchEvent(new Event('input', { bubbles: true })); }
 function matchGroup(title, kind, entries, showMore, onMore) {
   const section = element('div', '', 'match-group'); section.append(element('div', title, 'match-title'));
   const visible = entries.slice(0, showMore ? 5 : 3);

@@ -23,4 +23,5 @@ __pycache__/
 !/tests/fixtures/
 
 !/tests/discord-bot.test.mjs
+!/tests/emoji-search.test.mjs
 /emojis/scripts/emoji-categoriser
