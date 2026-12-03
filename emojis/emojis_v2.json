@@ -12605,10 +12605,205 @@
       "name": "Abilities - Other",
       "emojis": [
         {
+          "name": "Al Kharid lodestone",
+          "id": "alkharidlode",
+          "emoji_id": "1032552328005419038",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Anachronia lodestone",
+          "id": "anachronialode",
+          "emoji_id": "1032552287773659216",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Ardougne lodestone",
+          "id": "ardougnelode",
+          "emoji_id": "1032552315724517507",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Ashdale lodestone",
+          "id": "ashdalelode",
+          "emoji_id": "1032552293289177118",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Bandit Camp lodestone",
+          "id": "banditcamplode",
+          "emoji_id": "1032552331574779924",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Burthorpe lodestone",
+          "id": "burthorpelode",
+          "emoji_id": "1032552335290925076",
+          "emoji_server": "35"
+        },
+        {
           "name": "Call follower",
           "id": "callfollower",
           "emoji_id": "933299003121078332",
           "emoji_server": "29"
+        },
+        {
+          "name": "Canifis lodestone",
+          "id": "canifislode",
+          "emoji_id": "1032552299190550569",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Catherby lodestone",
+          "id": "catherbylode",
+          "emoji_id": "1032552313753186354",
+          "emoji_server": "35"
+        },
+        {
+          "name": "City of Um Teleport",
+          "id": "umtele",
+          "id_aliases": [
+            "umteleport"
+          ],
+          "emoji_id": "1137809178648379482",
+          "emoji_server": "39"
+        },
+        {
+          "name": "Draynor lodestone",
+          "id": "draynorlode",
+          "emoji_id": "1032552317549023263",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Eagles' Peak lodestone",
+          "id": "eaglespeaklode",
+          "emoji_id": "1032552307595948052",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Eastern Anachronia Teleport",
+          "id": "easternanachronia",
+          "emoji_id": "1387839803818512516",
+          "emoji_server": "42"
+        },
+        {
+          "name": "Edgeville lodestone",
+          "id": "edgevillelode",
+          "emoji_id": "1032552323903402024",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Falador lodestone",
+          "id": "faladorlode",
+          "emoji_id": "1032552321726566400",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Fremennik Province lodestone",
+          "id": "fremenniklode",
+          "emoji_id": "1032552294971088937",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Home Teleport",
+          "id": "hometeleport",
+          "emoji_id": "1032540077764653076",
+          "emoji_server": "35"
+        },
+        {
+          "name": "House Teleport",
+          "id": "houseteleportfree",
+          "emoji_id": "1534426786048249907",
+          "emoji_server": "47"
+        },
+        {
+          "name": "Karamja lodestone",
+          "id": "karamjalode",
+          "emoji_id": "1032552301124132864",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Lumbridge lodestone",
+          "id": "lumbridgelode",
+          "emoji_id": "1032552337035767839",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Lunar Isle lodestone",
+          "id": "lunarislelode",
+          "emoji_id": "1032552333445431346",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Menaphos lodestone",
+          "id": "menaphoslode",
+          "emoji_id": "1032552289589796904",
+          "emoji_server": "35"
+        },
+        {
+          "name": "North-western Anachronia Teleport",
+          "id": "nwanachronia",
+          "emoji_id": "1354420110772928512",
+          "emoji_server": "42"
+        },
+        {
+          "name": "Oo'glog lodestone",
+          "id": "oogloglode",
+          "emoji_id": "1032552303024152578",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Port Sarim lodestone",
+          "id": "portsarimlode",
+          "emoji_id": "1032552319662960693",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Prifddinas lodestone",
+          "id": "prifddinaslode",
+          "emoji_id": "1032552291338833980",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Seers' Village lodestone",
+          "id": "seersvillagelode",
+          "emoji_id": "1032552309571469342",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Taverley lodestone",
+          "id": "taverleylode",
+          "emoji_id": "1032552329758650418",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Tirannwn lodestone",
+          "id": "tirannwnlode",
+          "emoji_id": "1032552305842716772",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Varrock lodestone",
+          "id": "varrocklode",
+          "emoji_id": "1032552325920854076",
+          "emoji_server": "35"
+        },
+        {
+          "name": "War's Retreat Teleport",
+          "id": "warsretreatteleport",
+          "emoji_id": "1032540079589163049",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Wilderness Crater lodestone",
+          "id": "wildernesslode",
+          "emoji_id": "1032552297231822878",
+          "emoji_server": "35"
+        },
+        {
+          "name": "Yanille lodestone",
+          "id": "yanillelode",
+          "emoji_id": "1032552311429529661",
+          "emoji_server": "35"
         }
       ]
     },
@@ -19733,26 +19928,14 @@
       ]
     },
     {
-      "name": "Teleports",
+      "name": "Teleport Items",
       "emojis": [
-        {
-          "name": "Al Kharid lodestone",
-          "id": "alkharidlode",
-          "emoji_id": "1032552328005419038",
-          "emoji_server": "35"
-        },
         {
           "name": "Aminishi teleport",
           "id": "aminishiteleport",
           "image": "UvdpmhD.png",
           "preset_slot": 13,
           "preset_type": "item"
-        },
-        {
-          "name": "Anachronia lodestone",
-          "id": "anachronialode",
-          "emoji_id": "1032552287773659216",
-          "emoji_server": "35"
         },
         {
           "name": "Arc journal",
@@ -19781,22 +19964,10 @@
           "preset_type": "item"
         },
         {
-          "name": "Ardougne lodestone",
-          "id": "ardougnelode",
-          "emoji_id": "1032552315724517507",
-          "emoji_server": "35"
-        },
-        {
           "name": "Ardougne teleport",
           "id": "ardytele100",
           "image": "PreONox.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Ashdale lodestone",
-          "id": "ashdalelode",
-          "emoji_id": "1032552293289177118",
-          "emoji_server": "35"
         },
         {
           "name": "Attuned crystal teleport seed",
@@ -19810,12 +19981,6 @@
           "image": "qNQ9dCI.png",
           "preset_slot": 13,
           "preset_type": "item"
-        },
-        {
-          "name": "Bandit Camp lodestone",
-          "id": "banditcamplode",
-          "emoji_id": "1032552331574779924",
-          "emoji_server": "35"
         },
         {
           "name": "Bandit Camp Teleport",
@@ -19837,37 +20002,10 @@
           "preset_type": "item"
         },
         {
-          "name": "Burthorpe lodestone",
-          "id": "burthorpelode",
-          "emoji_id": "1032552335290925076",
-          "emoji_server": "35"
-        },
-        {
           "name": "Camelot teleport",
           "id": "camelottele100",
           "image": "9vEqmlE.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Canifis lodestone",
-          "id": "canifislode",
-          "emoji_id": "1032552299190550569",
-          "emoji_server": "35"
-        },
-        {
-          "name": "Catherby lodestone",
-          "id": "catherbylode",
-          "emoji_id": "1032552313753186354",
-          "emoji_server": "35"
-        },
-        {
-          "name": "City of Um Teleport",
-          "id": "umtele",
-          "id_aliases": [
-            "umteleport"
-          ],
-          "emoji_id": "1137809178648379482",
-          "emoji_server": "39"
         },
         {
           "name": "Clocktower Teleport",
@@ -19961,24 +20099,6 @@
           "preset_type": "item"
         },
         {
-          "name": "Draynor lodestone",
-          "id": "draynorlode",
-          "emoji_id": "1032552317549023263",
-          "emoji_server": "35"
-        },
-        {
-          "name": "Eagles' Peak lodestone",
-          "id": "eaglespeaklode",
-          "emoji_id": "1032552307595948052",
-          "emoji_server": "35"
-        },
-        {
-          "name": "Eastern Anachronia Teleport",
-          "id": "easternanachronia",
-          "emoji_id": "1387839803818512516",
-          "emoji_server": "42"
-        },
-        {
           "name": "Eastern anachronia teleport (item)",
           "id": "easternanachroniateleport",
           "image": "93sRx4RSK3.png",
@@ -19989,12 +20109,6 @@
           "id": "ectophial",
           "image": "mqsH3xe.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Edgeville lodestone",
-          "id": "edgevillelode",
-          "emoji_id": "1032552323903402024",
-          "emoji_server": "35"
         },
         {
           "name": "Enchanted lyre",
@@ -20017,12 +20131,6 @@
           "preset_type": "item"
         },
         {
-          "name": "Falador lodestone",
-          "id": "faladorlode",
-          "emoji_id": "1032552321726566400",
-          "emoji_server": "35"
-        },
-        {
           "name": "Falador teleport",
           "id": "faladorteleport(item)",
           "image": "IdYQdnl.png",
@@ -20033,12 +20141,6 @@
           "id": "fortforinthryteleport",
           "image": "FHF6xM3.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Fremennik Province lodestone",
-          "id": "fremenniklode",
-          "emoji_id": "1032552294971088937",
-          "emoji_server": "35"
         },
         {
           "name": "Games necklace",
@@ -20079,28 +20181,10 @@
           "preset_type": "item"
         },
         {
-          "name": "Home Teleport",
-          "id": "hometeleport",
-          "emoji_id": "1032540077764653076",
-          "emoji_server": "35"
-        },
-        {
-          "name": "House Teleport",
-          "id": "houseteleportfree",
-          "emoji_id": "1534426786048249907",
-          "emoji_server": "47"
-        },
-        {
           "name": "Invitation box",
           "id": "invitationbox",
           "image": "oQdFuSm.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Karamja lodestone",
-          "id": "karamjalode",
-          "emoji_id": "1032552301124132864",
-          "emoji_server": "35"
         },
         {
           "name": "Kethsi ring",
@@ -20137,18 +20221,6 @@
           "preset_type": "item"
         },
         {
-          "name": "Lumbridge lodestone",
-          "id": "lumbridgelode",
-          "emoji_id": "1032552337035767839",
-          "emoji_server": "35"
-        },
-        {
-          "name": "Lunar Isle lodestone",
-          "id": "lunarislelode",
-          "emoji_id": "1032552333445431346",
-          "emoji_server": "35"
-        },
-        {
           "name": "Magic whistle",
           "id": "magicwhistle",
           "image": "CGKQgWV.png",
@@ -20160,12 +20232,6 @@
           "image": "EuRZLF2.png",
           "preset_slot": 13,
           "preset_type": "item"
-        },
-        {
-          "name": "Menaphos lodestone",
-          "id": "menaphoslode",
-          "emoji_id": "1032552289589796904",
-          "emoji_server": "35"
         },
         {
           "name": "Menaphos tablet",
@@ -20217,12 +20283,6 @@
           "preset_type": "item"
         },
         {
-          "name": "North-western Anachronia Teleport",
-          "id": "nwanachronia",
-          "emoji_id": "1354420110772928512",
-          "emoji_server": "42"
-        },
-        {
           "name": "North-western anachronia teleport (item)",
           "id": "nwanachroniateleport",
           "image": "XLJvjJIgx1.png",
@@ -20233,12 +20293,6 @@
           "id": "northernlostgroveteleport",
           "image": "A6NgrUVPcC.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Oo'glog lodestone",
-          "id": "oogloglode",
-          "emoji_id": "1032552303024152578",
-          "emoji_server": "35"
         },
         {
           "name": "Ourania teleport",
@@ -20307,12 +20361,6 @@
           "preset_type": "item"
         },
         {
-          "name": "Port Sarim lodestone",
-          "id": "portsarimlode",
-          "emoji_id": "1032552319662960693",
-          "emoji_server": "35"
-        },
-        {
           "name": "Portable fairy ring",
           "id": "portablefairyring",
           "emoji_id": "1084799722780360704",
@@ -20340,12 +20388,6 @@
           "emoji_server": "2",
           "image": "gKUbd5X.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Prifddinas lodestone",
-          "id": "prifddinaslode",
-          "emoji_id": "1032552291338833980",
-          "emoji_server": "35"
         },
         {
           "name": "Relleka tablet",
@@ -20413,12 +20455,6 @@
           "image": "E2dLUWN.png",
           "preset_slot": 4,
           "preset_type": "item"
-        },
-        {
-          "name": "Seers' Village lodestone",
-          "id": "seersvillagelode",
-          "emoji_id": "1032552309571469342",
-          "emoji_server": "35"
         },
         {
           "name": "Shadow Reef teleport",
@@ -20502,12 +20538,6 @@
           "preset_type": "item"
         },
         {
-          "name": "Taverley lodestone",
-          "id": "taverleylode",
-          "emoji_id": "1032552329758650418",
-          "emoji_server": "35"
-        },
-        {
           "name": "Taverly tablet",
           "id": "taverlytablet",
           "image": "uRrpo3Y.png",
@@ -20518,12 +20548,6 @@
           "id": "theheartteleport",
           "image": "eirYlnU.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Tirannwn lodestone",
-          "id": "tirannwnlode",
-          "emoji_id": "1032552305842716772",
-          "emoji_server": "35"
         },
         {
           "name": "Traveller's Necklace",
@@ -20540,34 +20564,16 @@
           "preset_type": "item"
         },
         {
-          "name": "Varrock lodestone",
-          "id": "varrocklode",
-          "emoji_id": "1032552325920854076",
-          "emoji_server": "35"
-        },
-        {
           "name": "Varrock teleport",
           "id": "varrocktele100",
           "image": "hRnhbj5.png",
           "preset_type": "item"
         },
         {
-          "name": "War's Retreat Teleport",
-          "id": "warsretreatteleport",
-          "emoji_id": "1032540079589163049",
-          "emoji_server": "35"
-        },
-        {
           "name": "Water altar teleport",
           "id": "wateraltarteleport",
           "image": "BkETAoz.png",
           "preset_type": "item"
-        },
-        {
-          "name": "Wilderness Crater lodestone",
-          "id": "wildernesslode",
-          "emoji_id": "1032552297231822878",
-          "emoji_server": "35"
         },
         {
           "name": "Witchdocter mask",
@@ -20582,12 +20588,6 @@
           "image": "2Yo9blS.png",
           "preset_slot": 13,
           "preset_type": "item"
-        },
-        {
-          "name": "Yanille lodestone",
-          "id": "yanillelode",
-          "emoji_id": "1032552311429529661",
-          "emoji_server": "35"
         }
       ]
     },
