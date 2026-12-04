@@ -1,0 +1,54 @@
+name: Update Discord settings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-settings
+  cancel-in-progress: false
+
+jobs:
+  export:
+    if: github.repository == 'pvme/pvme-settings'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test exporter
+        run: node --test discord_settings/export.test.mjs
+      - name: Export Discord settings
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_GUILD_ID: '534508796639182860'
+        run: node discord_settings/export.mjs "$RUNNER_TEMP/discord-settings"
+      - name: Check out published settings
+        uses: actions/checkout@v4
+        with:
+          ref: pvme-discord
+          path: published-settings
+      - name: Publish changed settings
+        working-directory: published-settings
+        run: |
+          cp "$RUNNER_TEMP/discord-settings/channels.json" channels.json
+          cp "$RUNNER_TEMP/discord-settings/roles.json" roles.json
+          git add -- channels.json roles.json
+          if git diff --cached --quiet; then
+            echo "Discord settings unchanged"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Discord settings'
+          git push origin HEAD:pvme-discord

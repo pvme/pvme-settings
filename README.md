@@ -14,12 +14,14 @@ The settings are stored as JSON to be easily accessible through HTTP requests:
 | URL                                                                                                                           | Description                                                                                                                                                                 |
 |-------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [users.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/users/users.json)                                  | Discord user names from ID's in [pvme-guides](https://github.com/pvme/pvme-guides).                                                                                         |
-| [channels.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/channels.json)                              | Channel names and ID's from the [PVME Discord](https://discord.gg/6djqFVN) with their corresponding files in [pvme-guides](https://github.com/pvme/pvme-guides).            |
+| [channels.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/channels.json) | Public channel and forum post names and IDs from the [PVME Discord](https://discord.gg/6djqFVN). |
 | [roles.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/roles.json)                                    | Role names and role ID's from [PVME Discord](https://discord.gg/6djqFVN).                                                                                                   |
 | [pvme_spreadsheet.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/pvme-spreadsheet/pvme_spreadsheet.json) | Data from [PVME spreadsheet](https://docs.google.com/spreadsheets/d/1OGM9MBUG2bQVbHxlm86Xfs60soFcjINSOrPv1WL3Vgw/edit#gid=1210777994) accessed as `data['Perks']['E'][32]`. |
 | [emojis_v2.json](https://raw.githubusercontent.com/pvme/pvme-settings/master/emojis/emojis_v2.json) | Emojis in [PVME Discord](https://discord.gg/6djqFVN).                                                                                                                                                            |
 
 # Development
+
+[Discord settings exporter](discord_settings/README.md)
 
 [pvme-settings](https://github.com/pvme/pvme-settings) is a monorepo where every folder is a separate project with its own dependencies.
 
