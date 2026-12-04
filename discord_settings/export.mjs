@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 const VIEW_CHANNEL = 1n << 10n;
 const PUBLIC_THREADS = new Set([10, 11]);
 const THREAD_PARENTS = new Set([0, 5, 15, 16]);
-const EXCLUDED_FORUM_CHILDREN = new Set(['pvm-help-forums', 'suggestions', 'bug-reports', 'vod-reviews']);
+const EXCLUDED_FORUM_CHILDREN = new Set(['pvm-help', 'pvm-help-forums', 'suggestions', 'bug-reports', 'vod-reviews']);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function isPublic(channel, everyone) {
