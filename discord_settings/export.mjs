@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 const VIEW_CHANNEL = 1n << 10n;
 const PUBLIC_THREADS = new Set([10, 11]);
 const THREAD_PARENTS = new Set([0, 5, 15, 16]);
-const EXCLUDED_FORUM_CHILDREN = new Set(['pvm-help', 'pvm-help-forums', 'suggestions', 'bug-reports', 'vod-reviews']);
+const EXCLUDED_THREAD_PARENTS = new Set(['pvm-help', 'pvm-help-forums', 'suggestions', 'bug-reports', 'vod-reviews', 'theorycrafting']);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export function isPublic(channel, everyone) {
@@ -67,7 +67,7 @@ export async function generate(get, guildId) {
   const publicChannels = guildChannels.filter(c => isPublic(c, everyone));
   if (!publicChannels.length) throw new Error('No public channels; refusing to export.');
   const parents = new Set(publicChannels.filter(c => THREAD_PARENTS.has(c.type)
-    && !([15, 16].includes(c.type) && EXCLUDED_FORUM_CHILDREN.has(c.name))).map(c => c.id));
+    && !EXCLUDED_THREAD_PARENTS.has(c.name)).map(c => c.id));
   const channels = new Map(publicChannels.map(c => [c.id, channelEntry(c)]));
   function addThreads(threads, expectedParent) {
     if (!Array.isArray(threads)) throw new Error('Invalid thread listing.');

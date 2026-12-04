@@ -14,13 +14,14 @@ test('only channels visible to @everyone are public', () => {
   assert.equal(isPublic(channel('2', 'public', [{ ...deny, allow: '1024', deny: '0' }]), everyone), true);
 });
 
-test('exports roles and public posts, paginates archives, and excludes restricted forum children', async () => {
+test('exports public posts and paginates archives, excluding children of listed forums and text channels', async () => {
   const excluded = ['pvm-help-forums', 'suggestions', 'bug-reports', 'vod-reviews'].map((name, i) => channel(String(10 + i), name));
+  excluded.push({ ...channel('14', 'pvm-help'), type: 0 }, { ...channel('536062588090318850', 'theorycrafting'), type: 0 });
   let pages = 0;
   const result = await generate(async route => {
     if (route === '/guilds/1/roles') return [everyone];
     if (route === '/guilds/1/channels') return [channel('2'), channel('3', 'staff', [deny]), ...excluded];
-    if (route === '/guilds/1/threads/active') return { threads: [post('20'), post('21', '3'), post('22', '2', 12), ...excluded.map(c => post(String(30 + Number(c.id)), c.id))] };
+    if (route === '/guilds/1/threads/active') return { threads: [post('20'), post('21', '3'), post('22', '2', 12), post('889968526180380743', '536062588090318850'), ...excluded.map((c, i) => post(String(30 + i), c.id))] };
     assert.ok(route.startsWith('/channels/2/threads/archived/public?'), 'must not fetch excluded archives');
     pages++;
     if (pages === 1) return { threads: [{ ...post('20'), thread_metadata: { archive_timestamp: '2026-01-01T00:00:00.000Z' } }], has_more: true };
@@ -30,8 +31,8 @@ test('exports roles and public posts, paginates archives, and excludes restricte
   }, '1');
   assert.equal(pages, 2);
   assert.deepEqual(result.roles, [{ id: '1', name: '@everyone', color: 0 }]);
-  assert.deepEqual(result.channels.map(c => c.id), ['2', '10', '11', '12', '13', '20', '23']);
-  assert.deepEqual(result.channels.at(-1), { name: 'Guide', path: null, id: '23', type: 11, parent: '2' });
+  assert.deepEqual(result.channels.map(c => c.id), ['2', '10', '11', '12', '13', '14', '20', '23', '536062588090318850']);
+  assert.deepEqual(result.channels.find(c => c.id === '23'), { name: 'Guide', path: null, id: '23', type: 11, parent: '2' });
 });
 
 test('aborts on failed Discord requests rather than exporting partial data', async () => {
