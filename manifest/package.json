@@ -1,0 +1,11 @@
+{
+  "name": "pvme-channel-manifest",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test manifest.test.js",
+    "validate": "node manifest.js",
+    "refresh": "node refresh.js"
+  }
+}

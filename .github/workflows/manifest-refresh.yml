@@ -1,0 +1,70 @@
+name: Refresh Discord manifest
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['manifest/**', '.github/workflows/manifest-refresh.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manifest-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'refresh' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Manifest validation
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test --prefix manifest
+      - run: npm run validate --prefix manifest
+      - name: Protect current publishing configuration on automation PRs
+        if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'automation/manifest-refresh'
+        env:
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git fetch --no-tags origin "$BASE_BRANCH"
+          git show FETCH_HEAD:manifest/manifest.json > "$RUNNER_TEMP/base-manifest.json"
+          node --input-type=module -e 'import {readFile} from "node:fs/promises"; import {assertPublishingPreserved} from "./manifest/manifest.js"; assertPublishingPreserved(JSON.parse(await readFile(process.env.RUNNER_TEMP+"/base-manifest.json","utf8")),JSON.parse(await readFile("manifest/manifest.json","utf8")));'
+
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.repository == 'pvme/pvme-settings')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test --prefix manifest
+      - name: Refresh with existing publisher visibility
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          MANIFEST_EXCLUDED_CHANNEL_IDS: ${{ vars.MANIFEST_EXCLUDED_CHANNEL_IDS || '[]' }}
+        run: npm run refresh --prefix manifest
+      - run: npm run validate --prefix manifest -- manifest.next.json
+      - name: Create or update the single refresh PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {publishRefresh} = await import(`${process.env.GITHUB_WORKSPACE}/manifest/automation.js`);
+            core.info(await publishRefresh({github, context}));
+      - name: Report a stopped refresh
+        if: failure()
+        run: echo 'Manifest refresh stopped. The default-branch manifest was not changed. Inspect the failed step for missing IDs or API errors; no channels are assumed deleted.' >> "$GITHUB_STEP_SUMMARY"
