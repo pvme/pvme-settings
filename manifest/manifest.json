@@ -77,7 +77,8 @@
         { "id": "1250785402504351869", "name": "Github Quick Guide", "type": "public_thread", "publisherManaged": true, "files": ["editor-resources/github-tutorials/github-quick-guide.txt"] },
         { "id": "1250785404505034855", "name": "Github Comprehensive Tutorial", "type": "public_thread", "publisherManaged": true, "files": ["editor-resources/github-tutorials/github-comp-tutorial.txt"] }
       ] },
-      { "id": "771436827214086154", "name": "guide-media-upload-and-request", "type": "text", "publisherManaged": false }
+      { "id": "771436827214086154", "name": "guide-media-upload-and-request", "type": "text", "publisherManaged": false },
+      { "id": "1579584666686455838", "name": "uat-renamed", "type": "text", "publisherManaged": false }
     ] },
 
     { "id": "1083205911197270098", "name": "Community Engagement", "channels": [] },
@@ -91,8 +92,7 @@
       { "id": "1526597068259590144", "name": "pvme-plugin-information", "type": "text", "publisherManaged": false },
       { "id": "1526596926794109080", "name": "plugin-discussion", "type": "text", "publisherManaged": false },
       { "id": "1526596830073454832", "name": "plugin-ideas", "type": "forum", "publisherManaged": false, "threads": [] },
-      { "id": "1526610705921478779", "name": "recommended-plugin-guide", "type": "text", "publisherManaged": false },
-      { "id": "1579584666686455838", "name": "uat-renamed", "type": "text", "publisherManaged": false }
+      { "id": "1526610705921478779", "name": "recommended-plugin-guide", "type": "text", "publisherManaged": false }
     ] },
 
     { "id": "1097899572719796335", "name": "RS Get Help", "channels": [
