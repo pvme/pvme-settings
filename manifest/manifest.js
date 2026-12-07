@@ -86,10 +86,17 @@ export async function loadManifest(path = manifestPath) {
   return manifest;
 }
 // Fetch current guide paths, rejecting incomplete GitHub trees.
-export async function guidePaths(fetchImpl = fetch) {
+export async function guidePaths(fetchImpl = fetch, { token = process.env.GITHUB_TOKEN } = {}) {
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'PvME-Manifest',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}) };
   const response = await fetchImpl('https://api.github.com/repos/pvme/pvme-guides/git/trees/master?recursive=1',
-    { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'PvME-Manifest' }, signal: AbortSignal.timeout(30000) });
-  if (!response.ok) throw new Error(`Guide tree HTTP ${response.status}`);
+    { headers, signal: AbortSignal.timeout(30000) });
+  if (!response.ok) {
+    let message;
+    try { message = (await response.json()).message; } catch { /* Keep the HTTP status when no JSON error is available. */ }
+    const detail = typeof message === 'string' ? (token ? message.replaceAll(token, '[redacted]') : message).slice(0, 500) : '';
+    throw new Error(`Guide tree HTTP ${response.status}${detail ? `: ${detail}` : ''}`);
+  }
   const tree = await response.json();
   if (tree.truncated || !Array.isArray(tree.tree) || !tree.tree.some(entry => entry.type === 'blob' && entry.path.endsWith('.txt'))) throw new Error('Incomplete guide tree');
   return new Set(tree.tree.filter(entry => entry.type === 'blob').map(entry => entry.path));

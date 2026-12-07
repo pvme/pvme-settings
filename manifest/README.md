@@ -21,6 +21,8 @@ The diff command exits with code 1 when files differ. Once you've reviewed the c
 
 Set `DISCORD_TOKEN` in your environment or an ignored `manifest/.env`. Refresh also checks the sibling `pvme-bot-guide-publisher/.env`; set `PUBLISHER_ROOT` to use a different directory. To exclude confirmed temporary channels, set `MANIFEST_EXCLUDED_CHANNEL_IDS` to a JSON array of IDs or put the array in the ignored `data/excluded-channels.json` file.
 
+Guide-path validation uses `GITHUB_TOKEN` when available; the workflow supplies its existing token to both validation steps. Local validation also works without a token, subject to GitHub's unauthenticated API limit. GitHub API failures include the returned error message.
+
 `manifest.json` contains categories, channels and maintained threads. Each channel's `publisherManaged` flag records publisher ownership, and `files` lists its guide paths. `manifest.js` handles loading, validation and lookups. `refresh.js` fetches the Discord structure and formats the result.
 
 Refresh covers the structure visible to the publisher bot. It preserves mappings, ownership and compact formatting, ignores community threads and member-counter renames, and stops if requests fail or known channels are missing. It doesn't access Firestore or write to Discord.

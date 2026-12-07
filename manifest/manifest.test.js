@@ -94,6 +94,33 @@ test('guide validation requires a successful complete current-master tree', asyn
   await assert.rejects(guidePaths(async () => ({ ok: true, json: async () => ({ ...tree, truncated: true }) })), /Incomplete/);
 });
 
+test('guide tree requests authenticate only when a token is available', async () => {
+  for (const token of ['test-token', '']) {
+    let request;
+    const paths = await guidePaths(async (url, options) => {
+      request = { url, ...options };
+      return { ok: true, json: async () => ({ tree: [{ type: 'blob', path: 'Guide.txt' }] }) };
+    }, { token });
+    assert.ok(paths.has('Guide.txt'));
+    assert.equal(request.url, 'https://api.github.com/repos/pvme/pvme-guides/git/trees/master?recursive=1');
+    assert.equal(request.headers.Authorization, token ? `Bearer ${token}` : undefined);
+    assert.ok(request.signal instanceof AbortSignal);
+  }
+});
+
+test('guide tree failures explain GitHub errors without exposing the token', async () => {
+  const token = 'test-secret-token';
+  await assert.rejects(guidePaths(async () => ({ ok: false, status: 403,
+    json: async () => ({ message: 'API rate limit exceeded for this installation' })
+  }), { token }), /Guide tree HTTP 403: API rate limit exceeded/);
+  await assert.rejects(guidePaths(async () => ({ ok: false, status: 401,
+    json: async () => ({ message: `Invalid credential ${token}` })
+  }), { token }), error => error.message.includes('[redacted]') && !error.message.includes(token));
+  await assert.rejects(guidePaths(async () => ({ ok: false, status: 502,
+    json: async () => { throw new Error('not JSON'); }
+  }), { token: '' }), /^Error: Guide tree HTTP 502$/);
+});
+
 async function automationFixture({ changed = true, formatOnly = false, remote = '', pull, previousText, stale = false, staleAtPush = false, manual = false, rejectPush = false } = {}) {
   const { publishRefresh } = await import('./automation.js');
   const before = fixture().manifest, after = structuredClone(before);
