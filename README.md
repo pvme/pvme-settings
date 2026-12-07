@@ -2,6 +2,8 @@
 
 Centralised JSON settings for PvME guides, guide editor, rotation builder, preset maker and website consumers. Each directory is an independent project with its own dependencies and documentation.
 
+![PvME data flow between Discord bots, shared settings and web applications](.github/images/pvme-settings-overview.png)
+
 ## Public data
 
 | Data | Purpose |
