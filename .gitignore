@@ -25,3 +25,14 @@ __pycache__/
 !/tests/discord-bot.test.mjs
 !/tests/emoji-search.test.mjs
 /emojis/scripts/emoji-categoriser
+
+# Local credentials and disposable operational output
+.deploy/
+application_default_credentials.json
+service-account*.json
+*-credentials.json
+*.pem
+*.key
+*.log
+*.tmp
+*.bak

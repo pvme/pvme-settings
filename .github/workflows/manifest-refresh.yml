@@ -40,7 +40,7 @@ jobs:
           node --input-type=module -e 'import {readFile} from "node:fs/promises"; import {assertPublishingPreserved} from "./manifest/manifest.js"; assertPublishingPreserved(JSON.parse(await readFile(process.env.RUNNER_TEMP+"/base-manifest.json","utf8")),JSON.parse(await readFile("manifest/manifest.json","utf8")));'
 
   refresh:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.repository == 'pvme/pvme-settings')
+    if: vars.MANIFEST_REFRESH_MODE != 'publisher' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.repository == 'pvme/pvme-settings'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

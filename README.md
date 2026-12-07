@@ -1,30 +1,25 @@
-Centralized storage for PVME settings that are used by:
+# PvME Settings
 
-- [rotation-builder](https://github.com/pvme/rotation-builder)
-- [guide-editor](https://github.com/pvme/guide-editor)
-- [pvme.github.io](https://github.com/pvme/pvme.github.io)
-- [preset-maker](https://github.com/pvme/preset-maker)
+Centralised JSON settings for PvME guides, guide editor, rotation builder, preset maker and website consumers. Each directory is an independent project with its own dependencies and documentation.
 
-The settings are stored as JSON to be easily accessible through HTTP requests:
+## Public data
 
-![https://i.imgur.com/48gL6eJ.png](https://i.imgur.com/48gL6eJ.png)
+| Data | Purpose |
+| --- | --- |
+| [manifest.json](https://raw.githubusercontent.com/pvme/pvme-settings/master/manifest/manifest.json) | Applied Discord structure and publisher mappings |
+| [users.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/users/users.json) | Discord user names and IDs |
+| [channels.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/channels.json) | Legacy public channel/forum-post names and IDs |
+| [roles.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/roles.json) | Discord role names and IDs |
+| [pvme_spreadsheet.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/pvme-spreadsheet/pvme_spreadsheet.json) | Displayed PvME spreadsheet data |
+| [emojis_v2.json](https://raw.githubusercontent.com/pvme/pvme-settings/master/emojis/emojis_v2.json) | Discord emoji catalogue |
 
-# Settings
+## Components
 
-| URL                                                                                                                           | Description                                                                                                                                                                 |
-|-------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [users.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/users/users.json)                                  | Discord user names from ID's in [pvme-guides](https://github.com/pvme/pvme-guides).                                                                                         |
-| [channels.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/channels.json) | Public channel and forum post names and IDs from the [PVME Discord](https://discord.gg/6djqFVN). |
-| [roles.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/roles.json)                                    | Role names and role ID's from [PVME Discord](https://discord.gg/6djqFVN).                                                                                                   |
-| [pvme_spreadsheet.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/pvme-spreadsheet/pvme_spreadsheet.json) | Data from [PVME spreadsheet](https://docs.google.com/spreadsheets/d/1OGM9MBUG2bQVbHxlm86Xfs60soFcjINSOrPv1WL3Vgw/edit#gid=1210777994) accessed as `data['Perks']['E'][32]`. |
-| [emojis_v2.json](https://raw.githubusercontent.com/pvme/pvme-settings/master/emojis/emojis_v2.json) | Emojis in [PVME Discord](https://discord.gg/6djqFVN).                                                                                                                                                            |
+- [Discord manifest and structural proposals](manifest/README.md)
+- [Discord channels and roles](discord_settings/README.md)
+- [Discord users](discord_users/README.md)
+- [PvME spreadsheet](pvme_spreadsheet/README.md)
+- [Emoji catalogue](emojis/README.md)
+- [Settings website](docs/README.md)
 
-# Development
-
-[Discord settings exporter](discord_settings/README.md)
-
-[pvme-settings](https://github.com/pvme/pvme-settings) is a monorepo where every folder is a separate project with its own dependencies.
-
-This ensures that maintaining specific setting generation scripts don't risk breaking unrelated settings.
-
-Development instructions are in the `README.md` for every folder.
+Each component's README contains its own setup, development, testing and deployment instructions.

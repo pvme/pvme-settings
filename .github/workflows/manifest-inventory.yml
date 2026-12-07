@@ -1,0 +1,31 @@
+name: Capture Discord inventory through publisher
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  enqueue:
+    if: github.repository == 'pvme/pvme-settings' && vars.MANIFEST_REFRESH_MODE == 'publisher'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: google-github-actions/auth@v2
+        id: auth
+        with:
+          workload_identity_provider: ${{ vars.MANIFEST_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.MANIFEST_SERVICE_ACCOUNT }}
+          token_format: id_token
+          id_token_audience: ${{ vars.PUBLISHER_URL }}/settings-inventory
+      - name: Enqueue authenticated inventory (no Discord writes in Actions)
+        env:
+          ID_TOKEN: ${{ steps.auth.outputs.id_token }}
+          PUBLISHER_URL: ${{ vars.PUBLISHER_URL }}
+        run: |
+          request_id="inventory-$(date -u +%Y%m%d%H)"
+          curl --fail-with-body --retry 3 --request POST "$PUBLISHER_URL/settings-inventory" \
+            --header "Authorization: Bearer $ID_TOKEN" --header 'Content-Type: application/json' \
+            --data "{\"repository\":\"pvme/pvme-settings\",\"guildId\":\"534508796639182860\",\"requestId\":\"$request_id\"}"

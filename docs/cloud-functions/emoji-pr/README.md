@@ -22,7 +22,7 @@ The App must be installed on **pvme/pvme-settings** with **Contents: read/write*
 
 Set `GITHUB_APP_ID` to the confirmed ID. Keep its private key in Secret Manager and bind it as `GITHUB_APP_PRIVATE_KEY`. One function routes local and fork-origin requests to the staging repository and `https://pvme.io` requests to `pvme/pvme-settings`; configure this through `GITHUB_STAGING_REPOSITORY`, `GITHUB_PRODUCTION_REPOSITORY`, and `PRODUCTION_ORIGIN`. Use a dedicated runtime service account with secretAccessor on just the private-key secret. Never place credentials in the frontend, YAML or chat.
 
-`npm --prefix docs/cloud-functions/emoji-pr run preflight` verifies App access/permissions and reads the catalogue, creating no public-image reads, refs, commits or PRs. Run it with the key injected from Secret Manager. An authorized maintainer can do this locally in PowerShell without printing the key:
+`npm --prefix docs/cloud-functions/emoji-pr run preflight` verifies App access/permissions and reads the catalogue, creating no public-image reads, refs, commits or PRs. Run it with the key injected from Secret Manager. An authorised maintainer can do this locally in PowerShell without printing the key:
 
 ```powershell
 $env:GITHUB_APP_ID = '<confirmed App ID>'
@@ -67,7 +67,7 @@ The Functions Framework CloudEvents dependency uses uuid; an override to compati
 ## Authenticated bot submissions
 
 The existing `submitEmojis` deployment also serves `GET /bot/catalogue` and
-`POST /bot/submit`; public `/submit` keeps its existing schema and behavior.
+`POST /bot/submit`; public `/submit` keeps its existing schema and behaviour.
 Bot submissions add exact Discord `emoji_id`/`emoji_server` metadata through the
 same App client, catalogue validators, appender and PR writer. No new GitHub key.
 The catalogue response sends original JSON, preserving large numeric IDs.
@@ -78,10 +78,10 @@ Bot access instead requires a verified Google-signed service-account ID token
 Accept this application-level boundary before deploying; bot routes default off.
 Configure these additional values alongside the existing App/web settings:
 
-- `BOT_ENABLED=true` only after review; unset/false disables bot routes.
-- `BOT_AUDIENCE`: existing function base URL; `BOT_CALLER_EMAIL`: authorised service account.
-- `BOT_APPLICATION_ID`, `BOT_COMMAND_GUILD_ID`: confirmed Discord application/source guild.
-- `BOT_EMOJI_GUILDS`: JSON object mapping positive server numbers to Discord guild IDs.
+- `BOT_ENABLED=true` only after review; unset/false disables bot routes
+- `BOT_AUDIENCE`: existing function base URL; `BOT_CALLER_EMAIL`: authorised service account
+- `BOT_APPLICATION_ID`, `BOT_COMMAND_GUILD_ID`: confirmed Discord application/source guild
+- `BOT_EMOJI_GUILDS`: JSON object mapping positive server numbers to Discord guild IDs
 - `GITHUB_REPOSITORY`: explicit bot target, `rsnx222/pvme-settings` for staging or
   `pvme/pvme-settings` for production. Browser Origin and payloads cannot select it;
   existing web staging/production routing remains independent.
