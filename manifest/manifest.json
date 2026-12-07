@@ -78,7 +78,7 @@
         { "id": "1250785404505034855", "name": "Github Comprehensive Tutorial", "type": "public_thread", "publisherManaged": true, "files": ["editor-resources/github-tutorials/github-comp-tutorial.txt"] }
       ] },
       { "id": "771436827214086154", "name": "guide-media-upload-and-request", "type": "text", "publisherManaged": false },
-      { "id": "1579584666686455838", "name": "uat-renamed", "type": "text", "publisherManaged": true, "files": ["commands/eofs.txt"] }
+      { "id": "1579584666686455838", "name": "uat-renamed", "type": "text", "publisherManaged": false }
     ] },
 
     { "id": "1083205911197270098", "name": "Community Engagement", "channels": [] },
