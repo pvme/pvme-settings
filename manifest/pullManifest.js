@@ -36,11 +36,6 @@ export function compileManifestPull(before, draft, id = 'github-pr', paths) {
     const wanted = node.threads.filter(n => !n.delete && !temporary(n.id)).map(n => n.id);
     const expected = (original.get(node.id)?.node.threads || []).filter(n => !next.get(n.id)?.node.delete).map(n => n.id);
     if (fingerprint(wanted) !== fingerprint(expected)) throw Error('Thread reordering is not supported');
-    let creation = false;
-    for (const child of node.threads.filter(n => !n.delete)) {
-      if (temporary(child.id)) creation = true;
-      else if (creation) throw Error('Place new threads after existing posts');
-    }
   }
   const operations = [], deletions = [];
   for (const { node, parent } of seen) {
@@ -78,21 +73,22 @@ export function compileManifestPull(before, draft, id = 'github-pr', paths) {
     const expected = (groups(intermediate).get(parentId) || []).map(n => n.id);
     if (wanted.length && fingerprint(expected) !== fingerprint(wanted))
       operations.push({ id: `order-${parentId || 'uncategorised'}`, action: 'order', parentId, expected, ids: wanted });
-    // The executor appends creations within Discord's text/voice groups; do not promise arbitrary insertion positions.
-    let newSeen = false;
-    for (const node of list.filter(n => !n.delete && !['voice', 'stage'].includes(n.type))) {
-      if (temporary(node.id)) newSeen = true;
-      else if (newSeen) throw Error('Place new destinations after existing siblings; reorder after creation');
-    }
   }
   for (const { node, parent } of seen.filter(e => temporary(e.node.id))) {
     const op = { id: key(node.id), action: 'create', type: node.type || 'category', name: node.name };
     if (parent) op[temporary(parent.id) ? 'parentRequest' : 'parentId'] = temporary(parent.id) ? key(parent.id) : parent.id;
     if (node.publisherManaged) op.file = node.files[0];
+    // Existing sibling anchors remain stable while creations acquire real Discord IDs.
+    if (!node.type?.endsWith('_thread')) {
+      const siblings = parent ? parent.channels : node.type ? draft.uncategorised : draft.categories;
+      const anchor = siblings.slice(siblings.indexOf(node) + 1).find(n => !n.delete && !temporary(n.id) &&
+        ['voice', 'stage'].includes(n.type) === ['voice', 'stage'].includes(node.type));
+      if (anchor) op.beforeId = anchor.id;
+    }
     for (const hint of hints) if (node[hint] !== undefined) op[hint] = node[hint];
     operations.push(op);
   }
   if (!operations.length) throw Error('No applicable structural changes');
   const built = buildPlan(before, intent, paths);
-  return { intent, built, summary: operations.map(op => `${op.action}: ${op.channelId || op.id}${op.name ? ` → ${op.name}` : ''}${Object.hasOwn(op, 'file') ? `; guide ${op.file || '(unlinked)'}` : ''}${op.action === 'delete' ? ' — deletes destination AND ALL CONTENT' : ''}`).join('\n') };
+  return { intent, built, summary: operations.map(op => `${op.action}: ${op.channelId || op.id}${op.name ? ` → ${op.name}` : ''}${Object.hasOwn(op, 'file') ? `; guide ${op.file || '(unlinked)'}` : ''}${op.beforeId ? `; before ${op.beforeId}` : ''}${op.action === 'delete' ? ' — deletes destination AND ALL CONTENT' : ''}`).join('\n') };
 }

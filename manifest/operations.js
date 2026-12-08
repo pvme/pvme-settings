@@ -66,6 +66,7 @@ export function validateIntent(intent) {
             'name',
             'parentId',
             'parentRequest',
+            'beforeId',
             'permissionSourceId',
             'file',
             'appliedTags',
@@ -209,6 +210,14 @@ export function buildPlan(manifest, intent, paths) {
   if (errors.length) throw Error(errors.join('; '));
   const creations = new Map(requests.operations.filter((o) => o.action === 'create').map((o) => [o.id, o]));
   for (const op of creations.values()) {
+    if (op.beforeId !== undefined) {
+      const anchor = entries(desired).get(op.beforeId);
+      if (!validId(op.beforeId) || !anchor || op.type.endsWith('_thread') || op.parentRequest ||
+        (op.type === 'category') !== !anchor.node.type ||
+        (anchor.parent?.id || null) !== (op.parentId || null) ||
+        ['voice', 'stage'].includes(anchor.node.type) !== ['voice', 'stage'].includes(op.type))
+        throw Error('Creation placement requires an existing sibling in the same parent and Discord group');
+    }
     const visited = new Set([op.id]);
     let current = op;
     while (current.parentRequest) {
@@ -249,28 +258,6 @@ export function appliedResult(before, desired, requests, state, intent, complete
   }
   for (const op of requests.operations.filter((o) => o.action === 'delete'))
     if (done(`request:${op.id}`)) detach(result, op.channelId);
-  const outstanding = requests.operations.filter((o) => o.action === 'create' && done(`request:${o.id}`));
-  while (outstanding.length) {
-    const offset = outstanding.findIndex(
-      (o) => !o.parentRequest || entries(result).has(state.operations[`request:${o.parentRequest}`]?.result)
-    );
-    if (offset < 0) throw Error('Completed creation parent is not reconciled');
-    const op = outstanding.splice(offset, 1)[0];
-    const id = state.operations[`request:${op.id}`]?.result;
-    if (!done(`request:${op.id}`) || !id || entries(result).has(id)) continue;
-    const node =
-      op.type === 'category'
-        ? { id, name: state.operations[`request:${op.id}`].name || op.name, channels: [] }
-        : {
-            id,
-            name: state.operations[`request:${op.id}`].name || op.name,
-            type: op.type,
-            publisherManaged: Boolean(op.file),
-            ...(op.file ? { files: [op.file] } : {}),
-            ...(op.type === 'forum' ? { threads: [] } : {})
-          };
-    attach(result, node, op.parentRequest ? state.operations[`request:${op.parentRequest}`]?.result : op.parentId);
-  }
   const reorder = (key, list, target) => {
     if (!done(`${intent}:order:${key}`)) return;
     const ids = new Set(target.map((n) => n.id)),
@@ -293,6 +280,37 @@ export function appliedResult(before, desired, requests, state, intent, complete
       }
     }
   }
+  const outstanding = requests.operations.filter((o) => o.action === 'create' && done(`request:${o.id}`));
+  while (outstanding.length) {
+    const offset = outstanding.findIndex(
+      (o) => !o.parentRequest || entries(result).has(state.operations[`request:${o.parentRequest}`]?.result)
+    );
+    if (offset < 0) throw Error('Completed creation parent is not reconciled');
+    const op = outstanding.splice(offset, 1)[0];
+    const id = state.operations[`request:${op.id}`]?.result;
+    if (!done(`request:${op.id}`) || !id || entries(result).has(id)) continue;
+    const node =
+      op.type === 'category'
+        ? { id, name: state.operations[`request:${op.id}`].name || op.name, channels: [] }
+        : {
+            id,
+            name: state.operations[`request:${op.id}`].name || op.name,
+            type: op.type,
+            publisherManaged: Boolean(op.file),
+            ...(op.file ? { files: [op.file] } : {}),
+            ...(op.type === 'forum' ? { threads: [] } : {})
+          };
+    attach(result, node, op.parentRequest ? state.operations[`request:${op.parentRequest}`]?.result : op.parentId);
+    if (op.beforeId && done(`placement:${op.id}`)) {
+      const siblings = op.type === 'category' ? result.categories : op.parentId ? entries(result).get(op.parentId).node.channels : result.uncategorised;
+      const offset = siblings.findIndex(n => n.id === id);
+      siblings.splice(offset, 1);
+      const anchor = siblings.findIndex(n => n.id === op.beforeId);
+      if (anchor < 0) throw Error('Completed creation placement anchor is not reconciled');
+      siblings.splice(anchor, 0, node);
+    }
+  }
+
   if (complete)
     for (const { node } of walkManifest(desired)) {
       const entry = entries(result).get(node.id);
