@@ -1,12 +1,12 @@
 # Discord manifest
 
-`manifest.json` records PvME Discord structure, ordering and guide mappings. The Manifest Manager publisher maintains verified results; staff use slash commands for routine changes and native Discord administration for renaming, moving and reordering. Cloud Scheduler captures native changes every five minutes; unchanged snapshots do not create commits. The inventory Actions workflow remains available for manual capture. Other guilds have separate settings.
+`manifest.json` records PvME Discord structure, ordering and guide mappings. The Manifest Manager publisher maintains verified results; staff use slash commands for routine changes and native Discord administration for renaming, moving and reordering. Cloud Scheduler captures native changes every five minutes; unchanged snapshots do not create commits. Operators can trigger the existing Cloud Scheduler job manually. Other guilds have separate settings.
 
 ## Contributor changes
 
 For occasional batches, edit only `manifest/manifest.json` in a normal PR. Wait for successful validation, inspect the operation summary, then **squash merge** with repository write, maintain or admin access. Staff may merge their own PRs without another maintainer's approval. GitHub automatically requests application; the validated staff merge authorises execution without a Discord confirmation.
 
-Supported changes are creation, rename, parent moves, category/channel ordering, guide linking/unlinking and explicit deletion. Existing IDs and types stay stable. Preserve every existing node unless explicitly deleting it. Threads cannot move parents or be manually reordered. Categories and forums cannot map guides.
+Supported changes are creation, rename, parent moves, category/channel ordering, guide linking/unlinking and explicit deletion. Existing IDs and types stay stable. Preserve every existing node unless explicitly deleting it. Threads cannot move parents or be manually reordered. Categories and forums cannot map guides. Text, announcement and forum names are lowercased with spaces replaced by hyphens; the validation summary shows the resulting name. Categories and forum post titles preserve spaces.
 
 Place new channels/forums and categories at the desired position under their parent, using stable `new:<name>` IDs until Discord assigns real IDs:
 
@@ -36,7 +36,7 @@ The merging staff member must check the operation summary, guide/audience choice
 
 Allow one unapplied manifest PR at a time. Wait for reconciliation before updating another structural PR; rerun validation after changes. Master can briefly contain intended changes. Publishing uses its verified applied Git revision until reconciliation writes actual IDs/results back to master. External consumers must read the publisher's verified applied endpoint instead of assuming raw master is already applied.
 
-A failed delivery can be rerun from its existing GitHub Actions run; repeated delivery does not repeat completed operations. Partial failures require the existing publisher status/recovery procedure. Do not revert JSON to undo Discord mutations. Activation, deployment and recovery instructions belong exclusively in the [publisher management documentation](https://github.com/pvme/pvme-bot-guide-publisher/blob/master/README.md#recovery-and-rollback).
+A failed delivery can be rerun from its existing GitHub Actions run; repeated delivery does not repeat completed operations. Partial failures require the existing publisher status/recovery procedure. Do not revert JSON to undo Discord mutations. See the [publisher recovery instructions](https://github.com/pvme/pvme-bot-guide-publisher#recovery) for operational guidance.
 
 ## Permissions
 

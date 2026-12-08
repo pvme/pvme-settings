@@ -16,7 +16,7 @@ export const describe = (entry) => ({
   file: entry.node.publisherManaged ? entry.node.files[0] : null
 });
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const discordName = (name, type) =>
+export const discordName = (name, type) =>
   ['text', 'announcement', 'forum'].includes(type) ? name.trim().toLowerCase().replace(/\s+/g, '-') : name;
 export function detach(manifest, id) {
   for (const { node } of walkManifest(manifest))

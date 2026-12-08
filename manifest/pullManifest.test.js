@@ -179,3 +179,23 @@ test('partial reconciliation retains completed placement without inventing an un
   assert.deepEqual(result.categories[0].channels.map(n=>n.id),[assigned,text,forum]);
   assert.deepEqual(result.categories[0].channels[1].files,['old.txt']);
 });
+
+test('PR naming summary and execution agree while categories and forum post titles retain spaces', () => {
+  const before=manifest(), draft=structuredClone(before);
+  draft.categories.push({id:'new:category',name:'New Category',permissionSourceId:category,channels:[
+    {id:'new:forum',name:'Test Forum',type:'forum',publisherManaged:false,threads:[
+      {id:'new:post',name:'New Forum Post',type:'public_thread',publisherManaged:false}
+    ]}
+  ]});
+  draft.categories[0].channels.push({id:'new:text',name:' New Guide Channel ',type:'text',publisherManaged:false});
+  draft.categories[0].channels[0].name='Renamed Guide';
+  const result=compile(before,draft);
+  assert.match(result.summary,/new-category → New Category/);
+  assert.match(result.summary,/new-forum → test-forum/);
+  assert.match(result.summary,/new-post → New Forum Post/);
+  assert.match(result.summary,/new-text → new-guide-channel/);
+  assert.match(result.summary,/→ renamed-guide/);
+  const builtAgain=buildPlan(before,result.intent,paths);
+  assert.deepEqual(builtAgain,result.built);
+  assert.equal(draft.categories[1].channels[0].name,'Test Forum');
+});
