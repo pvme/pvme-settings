@@ -7,7 +7,6 @@
   },
   "scripts": {
     "test": "node --test *.test.js",
-    "validate": "node manifest.js",
-    "refresh": "node refresh.js"
+    "validate": "node manifest.js"
   }
 }

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
-// Manifest location and Discord channel types used by validation and refresh.
+// Manifest location and Discord channel types used by validation and planning.
 export const manifestPath = new URL('./manifest.json', import.meta.url);
 export const types = { 0: 'text', 2: 'voice', 4: 'category', 5: 'announcement', 10: 'announcement_thread',
   11: 'public_thread', 12: 'private_thread', 13: 'stage', 14: 'directory', 15: 'forum', 16: 'media' };
@@ -27,16 +27,22 @@ export const findDestination = (manifest, id) => [...walkManifest(manifest)].fin
 export const findDestinationsForFile = (manifest, file) => publisherDestinations(manifest).filter(node => node.files.includes(file));
 export const mappings = manifest => publisherDestinations(manifest).concat(manifest.unresolvedMappings)
   .flatMap(node => (node.files || []).map(file => ({ channelId: node.id, file })));
-// Reject refreshes that remove known nodes or change publishing configuration.
-export function assertPublishingPreserved(previous, next) {
-  if (previous.guildId !== next.guildId || previous.schemaVersion !== next.schemaVersion) throw new Error('Manifest guild/schema changed');
-  const current = new Map([...walkManifest(next)].map(({ node }) => [node.id, node]));
-  for (const { node } of walkManifest(previous)) {
-    const candidate = current.get(node.id);
-    if (!candidate || JSON.stringify([node.publisherManaged, node.files]) !== JSON.stringify([candidate.publisherManaged, candidate.files]))
-      throw new Error(`Known channel or publishing configuration changed: ${node.id}`);
+// Keep property order, indentation and compact channel/thread lines consistent.
+export function formatManifest(manifest) {
+  const keys = ['schemaVersion', 'guildId', 'categories', 'uncategorised', 'unresolvedMappings', 'id', 'name', 'type', 'publisherManaged', 'files', 'channels', 'threads', 'reason'];
+  const ordered = node => Object.keys(node).sort((a, b) => keys.indexOf(a) - keys.indexOf(b));
+  function line(node, depth) {
+    const indent = '  '.repeat(depth), child = ordered(node).find(key => key === 'channels' || key === 'threads');
+    const fields = ordered(node).filter(key => key !== child).map(key => `${JSON.stringify(key)}: ${JSON.stringify(node[key])}`);
+    if (!child) return `${indent}{ ${fields.join(', ')} }`;
+    const prefix = `${indent}{ ${fields.join(', ')}, ${JSON.stringify(child)}: [`;
+    return prefix + (node[child].length ? '\n' + node[child].map(node => line(node, depth + 1)).join(',\n') + `\n${indent}] }` : '] }');
   }
-  if (JSON.stringify(previous.unresolvedMappings) !== JSON.stringify(next.unresolvedMappings)) throw new Error('Unresolved mappings changed');
+  return '{\n' + ordered(manifest).map(key => {
+    const value = manifest[key];
+    if (!Array.isArray(value) || !value.length) return `  "${key}": ${JSON.stringify(value)}`;
+    return `  "${key}": [\n` + value.map(node => line(node, 2)).join(key === 'categories' ? ',\n\n' : ',\n') + '\n  ]';
+  }).join(',\n') + '\n}\n';
 }
 
 // Check the schema and hierarchy; optionally check guide paths against a file set.
