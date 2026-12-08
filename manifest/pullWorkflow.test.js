@@ -79,7 +79,7 @@ test('trusted workflow supports ordinary merges, has no manual Apply or PR write
   assert.match(workflow,/pull_request.merged == true/);assert.match(workflow,/id_token_include_email: true/);
   const inventory=await readFile(new URL('../.github/workflows/manifest-inventory.yml',import.meta.url),'utf8');
   assert.match(inventory,/MANIFEST_REFRESH_MODE == 'publisher'/);
-  assert.match(inventory,/cron: '\*\/5 \* \* \* \*'/);
+  assert.match(inventory,/cron: '2-59\/5 \* \* \* \*'/);
   assert.match(inventory,/date -u \+%s\) \/ 300 \* 300/);
 });
 
