@@ -1,7 +1,7 @@
 name: Capture Discord inventory through publisher
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,7 +26,8 @@ jobs:
           ID_TOKEN: ${{ steps.auth.outputs.id_token }}
           PUBLISHER_URL: ${{ vars.PUBLISHER_URL }}
         run: |
-          request_id="inventory-$(date -u +%Y%m%d%H)"
+          # Repeated deliveries in the same five-minute slot share one durable job.
+          request_id="inventory-$(( $(date -u +%s) / 300 * 300 ))"
           curl --fail-with-body --retry 3 --request POST "$PUBLISHER_URL/settings-inventory" \
             --header "Authorization: Bearer $ID_TOKEN" --header 'Content-Type: application/json' \
             --data "{\"repository\":\"pvme/pvme-settings\",\"guildId\":\"534508796639182860\",\"requestId\":\"$request_id\"}"
