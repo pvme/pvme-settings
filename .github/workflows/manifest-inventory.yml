@@ -19,6 +19,7 @@ jobs:
           workload_identity_provider: ${{ vars.MANIFEST_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.MANIFEST_SERVICE_ACCOUNT }}
           token_format: id_token
+          id_token_include_email: true
           id_token_audience: ${{ vars.PUBLISHER_URL }}/settings-inventory
       - name: Enqueue authenticated inventory (no Discord writes in Actions)
         env:

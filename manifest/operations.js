@@ -1,4 +1,4 @@
-// Pure proposal validation/planning is mirrored in settings CI; this module has no Discord, GitHub or storage side effects.
+// Pure operation validation/planning is mirrored in settings CI; this module has no Discord, GitHub or storage side effects.
 import { createHash } from 'node:crypto';
 import { walkManifest, validate, validId, isThread } from './manifest.js';
 import { planChanges } from './planner.js';
@@ -39,21 +39,21 @@ export function attach(manifest, node, parentId) {
     else siblings.push(node);
   }
 }
-export function validateProposal(proposal) {
+export function validateIntent(intent) {
   if (
-    !proposal ||
-    proposal.version !== 1 ||
-    proposal.guildId !== productionGuild ||
-    !/^[a-zA-Z0-9_-]{1,80}$/.test(proposal.id || '') ||
-    !Array.isArray(proposal.operations) ||
-    !proposal.operations.length ||
-    proposal.operations.length > 50
+    !intent ||
+    intent.version !== 1 ||
+    intent.guildId !== productionGuild ||
+    !/^[a-zA-Z0-9_-]{1,80}$/.test(intent.id || '') ||
+    !Array.isArray(intent.operations) ||
+    !intent.operations.length ||
+    intent.operations.length > 50
   )
-    throw Error('Invalid pending proposal');
-  if (Object.keys(proposal).some((k) => !['version', 'guildId', 'id', 'operations'].includes(k)))
-    throw Error('Unknown proposal field');
+    throw Error('Invalid structural intent');
+  if (Object.keys(intent).some((k) => !['version', 'guildId', 'id', 'operations'].includes(k)))
+    throw Error('Unknown intent field');
   const ids = new Set();
-  for (const op of proposal.operations) {
+  for (const op of intent.operations) {
     if (!op || !/^[a-zA-Z0-9_-]{1,80}$/.test(op.id || '') || ids.has(op.id))
       throw Error('Invalid/duplicate operation ID');
     ids.add(op.id);
@@ -80,7 +80,7 @@ export function validateProposal(proposal) {
               : ['id', 'action', 'channelId', 'expected', 'name', 'parentId', 'file'];
     if (Object.keys(op).some((k) => !allowed.includes(k))) throw Error(`Unsupported operation field: ${op.id}`);
     if (!['create', 'update', 'delete', 'order', 'mapping'].includes(op.action))
-      throw Error('Unsupported proposal action');
+      throw Error('Unsupported structural action');
     if (
       op.action !== 'create' &&
       op.action !== 'order' &&
@@ -117,15 +117,15 @@ export function validateProposal(proposal) {
     )
       throw Error('Ordering must name the same complete existing sibling set');
   }
-  return proposal;
+  return intent;
 }
-export function buildPlan(manifest, proposal, paths) {
+export function buildPlan(manifest, intent, paths) {
   requireProduction(manifest.guildId);
-  validateProposal(proposal);
+  validateIntent(intent);
   const desired = structuredClone(manifest),
     requests = { version: 1, operations: [], clears: [] },
     mappings = [];
-  for (const op of proposal.operations) {
+  for (const op of intent.operations) {
     if (op.file && paths && !paths.has(op.file)) throw Error(`Guide file missing: ${op.file}`);
     if (op.action === 'create') {
       const source = entries(desired).get(op.permissionSourceId)?.node;
@@ -230,4 +230,76 @@ export function buildPlan(manifest, proposal, paths) {
   }
   const plan = planChanges(manifest, desired, requests, undefined, { checkMappings: false });
   return { desired, requests, plan: { ...plan, mappings } };
+}
+
+// Only positively completed Discord operations may be reconciled after partial execution.
+export function appliedResult(before, desired, requests, state, intent, complete = false) {
+  const result = structuredClone(before),
+    done = (key) => state.operations[key]?.status === 'done';
+  for (const { node, parent } of walkManifest(desired)) {
+    const old = entries(result).get(node.id);
+    if (!old) continue;
+    if (done(`${intent}:edit:${node.id}`)) {
+      old.node.name = node.name;
+      if ((old.parent?.id || null) !== (parent?.id || null)) {
+        detach(result, node.id);
+        attach(result, old.node, parent?.id);
+      }
+    }
+  }
+  for (const op of requests.operations.filter((o) => o.action === 'delete'))
+    if (done(`request:${op.id}`)) detach(result, op.channelId);
+  const outstanding = requests.operations.filter((o) => o.action === 'create' && done(`request:${o.id}`));
+  while (outstanding.length) {
+    const offset = outstanding.findIndex(
+      (o) => !o.parentRequest || entries(result).has(state.operations[`request:${o.parentRequest}`]?.result)
+    );
+    if (offset < 0) throw Error('Completed creation parent is not reconciled');
+    const op = outstanding.splice(offset, 1)[0];
+    const id = state.operations[`request:${op.id}`]?.result;
+    if (!done(`request:${op.id}`) || !id || entries(result).has(id)) continue;
+    const node =
+      op.type === 'category'
+        ? { id, name: state.operations[`request:${op.id}`].name || op.name, channels: [] }
+        : {
+            id,
+            name: state.operations[`request:${op.id}`].name || op.name,
+            type: op.type,
+            publisherManaged: Boolean(op.file),
+            ...(op.file ? { files: [op.file] } : {}),
+            ...(op.type === 'forum' ? { threads: [] } : {})
+          };
+    attach(result, node, op.parentRequest ? state.operations[`request:${op.parentRequest}`]?.result : op.parentId);
+  }
+  const reorder = (key, list, target) => {
+    if (!done(`${intent}:order:${key}`)) return;
+    const ids = new Set(target.map((n) => n.id)),
+      sorted = target.map((n) => list.find((c) => c.id === n.id)).filter(Boolean);
+    let i = 0;
+    for (let j = 0; j < list.length; j++) if (ids.has(list[j].id)) list[j] = sorted[i++];
+  };
+  reorder('categories', result.categories, desired.categories);
+  for (const [parent, list, target] of [
+    ['uncategorised', result.uncategorised, desired.uncategorised],
+    ...result.categories.map((c) => [c.id, c.channels, entries(desired).get(c.id)?.node.channels || c.channels])
+  ]) {
+    for (const kind of ['text', 'voice']) {
+      const ids = list.filter((n) => ['voice', 'stage'].includes(n.type) === (kind === 'voice')).map((n) => n.id);
+      if (done(`${intent}:order:${parent}/${kind}`)) {
+        const order = target.filter((n) => ids.includes(n.id)).map((n) => n.id);
+        let i = 0;
+        const sorted = order.map((id) => list.find((n) => n.id === id));
+        for (let j = 0; j < list.length; j++) if (ids.includes(list[j].id)) list[j] = sorted[i++];
+      }
+    }
+  }
+  if (complete)
+    for (const { node } of walkManifest(desired)) {
+      const entry = entries(result).get(node.id);
+      if (!entry || !node.type) continue;
+      entry.node.publisherManaged = node.publisherManaged;
+      if (node.files) entry.node.files = [...node.files];
+      else delete entry.node.files;
+    }
+  return result;
 }

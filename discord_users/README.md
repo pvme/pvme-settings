@@ -1,32 +1,14 @@
 # Updating users.json
 
-[users.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/users/users.json) is updated manually because I'm not keen on adding a discord bot token as a repository secret. 
+[users.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/users/users.json) records Discord usernames and IDs referenced in guides. Updates run manually with a local bot token; keep that token in an ignored `.env` file.
 
-```commandline
-cd pvme-settings\pvme_spreadsheet
-```
+From `discord_users`, configure:
+
 ```toml
 # .env
 BOT_TOKEN = "<BOT_TOKEN>"
 ```
-*Note: can be any discord bot token.*
 
-```commandline
-update_users.bat
-```
+Run `update_users.bat` from this directory. It clones the guides, installs `requirements.txt`, generates `users.json`, then commits and pushes the result to `settings/users`; review the script and authorise those writes before running it. It also replaces its local `pvme-guides` and `pvme-settings` checkout folders.
 
-# Development
-
-In addition to previous setup.
-
-## Install
-
-```commandline
-virtualenv venv
-venv\Scripts\activate
-pip install pip-tools
-```
-
-## Pip-Tools Workflow
-
-https://pip-tools.readthedocs.io/en/latest/
+For dependency maintenance, create a Python virtual environment, install `pip-tools` and update `requirements.txt` from `requirements.in` using the [pip-tools workflow](https://pip-tools.readthedocs.io/en/latest/).

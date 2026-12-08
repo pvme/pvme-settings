@@ -2,16 +2,12 @@
 
 This folder lists the emojis used in PvME tools, presets, and guides.
 
----
-
 ## Files
 
 | File           | Status | Purpose                                      |
 | -------------- | ------ | -------------------------------------------- |
 | emojis_v2.json | Current | Edit this file to add or update emojis |
 | emojis.json    | Old | Kept for older tools; do not edit |
-
----
 
 ## Find duplicate emojis
 
@@ -27,21 +23,15 @@ python emojis/scripts/download_emojis.py
 
 You need Python installed. No extra packages are needed.
 
-This downloads all Discord emojis listed in `emojis_v2.json` to
-`emojis/scripts/downloads`, with a separate folder for each server. Images are saved as
-WebP files at the largest size Discord provides, with animations kept.
-Emojis that only have an image link are skipped.
+This downloads all Discord emojis in `emojis_v2.json` to `emojis/scripts/downloads`, grouped by server. Images use the largest available WebP size and retain animations; image-only catalogue entries are skipped.
 
-Files you already downloaded are skipped. If any downloads fail, run the command
-again to retry them.
+Existing downloads are skipped; rerun the command to retry failures.
 
 To save somewhere else, add a folder after the command:
 
 ```sh
 python emojis/scripts/download_emojis.py my-emojis
 ```
-
----
 
 ## How to add a new emoji
 
@@ -65,8 +55,6 @@ Use this if the emoji is **only** needed in preset-maker.
 3. Add a new entry to `emojis_v2.json` using the `image` field
 4. If the emoji has other names, add them under `id_aliases`
 
----
-
 ## Example emoji entry
 
 Each emoji has an entry like this in `emojis_v2.json`. Give each emoji its own `id`.
@@ -85,8 +73,6 @@ Each emoji has an entry like this in `emojis_v2.json`. Give each emoji its own `
   ]
 }
 ```
-
----
 
 ## What each field means
 
