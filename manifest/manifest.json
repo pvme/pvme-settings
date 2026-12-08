@@ -91,8 +91,7 @@
       { "id": "1526597068259590144", "name": "pvme-plugin-information", "type": "text", "publisherManaged": false },
       { "id": "1526596926794109080", "name": "plugin-discussion", "type": "text", "publisherManaged": false },
       { "id": "1526596830073454832", "name": "plugin-ideas", "type": "forum", "publisherManaged": false, "threads": [] },
-      { "id": "1526610705921478779", "name": "recommended-plugin-guide", "type": "text", "publisherManaged": false },
-      { "id": "1579961162374713414", "name": "uat-test", "type": "text", "publisherManaged": false }
+      { "id": "1526610705921478779", "name": "recommended-plugin-guide", "type": "text", "publisherManaged": false }
     ] },
 
     { "id": "1097899572719796335", "name": "RS Get Help", "channels": [
