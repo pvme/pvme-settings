@@ -20,7 +20,7 @@ export async function validateManifestPull({ github, context, getPaths = guidePa
     throw Error('Manifest-only PR required; manifest removal and rename are forbidden');
   const p = context.payload.pull_request;
   const comparison = (await github.rest.repos.compareCommitsWithBasehead({ ...context.repo, basehead: p.base.sha + '...' + p.head.sha, per_page: 1 })).data;
-  if (comparison.merge_base_commit.sha !== p.base.sha) throw Error('Update the PR branch to current master and obtain fresh approval');
+  if (comparison.merge_base_commit.sha !== p.base.sha) throw Error('Update the PR branch to current master and rerun validation');
   const read = async (repository, ref) => {
     const [owner, repo] = repository.split('/');
     const value = (await github.rest.repos.getContent({ owner, repo, path: manifestFile, ref })).data;

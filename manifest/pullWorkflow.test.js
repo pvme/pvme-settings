@@ -16,7 +16,7 @@ function validation(files = [{filename:'manifest/manifest.json',status:'modified
   }}};
   return {github,context,getPaths:async()=>new Set(),publisherUrl:'https://publisher.example',fetchImpl:async()=>Response.json(before,{headers:{'x-manifest-pending':'false'}})};
 }
-test('trusted validation produces the exact operation summary for an ordinary reviewed merge', async()=>{
+test('trusted validation produces the exact operation summary for an staff-merged PR without review metadata', async()=>{
   const f=validation(), result=await validateManifestPull(f);
   assert.equal(result.operations,1); assert.match(result.summary,/new-name/);
 });
@@ -37,7 +37,7 @@ test('retired proposal files are not accepted as structural requests',async()=>{
 });
 test('stale bases fail validation without rebasing or applying intent',async()=>{
   const f=validation();f.github.rest.repos.compareCommitsWithBasehead=async()=>({data:{merge_base_commit:{sha:'b'.repeat(40)}}});
-  await assert.rejects(validateManifestPull(f),/Update the PR branch/);
+  await assert.rejects(validateManifestPull(f),/Update the PR branch to current master and rerun validation/);
 });
 
 for (const mode of ['pending','missing header','unavailable','different applied']) test('validation blocks '+mode,async()=>{
@@ -69,7 +69,7 @@ test('transient delivery retries preserve deterministic operation identity',asyn
   await deliverManifestPull(f);assert.equal(calls,3);assert.deepEqual(f.requests[0],f.requests[2]);
 });
 test('authorisation rejection is never retried automatically',async()=>{
-  const f=delivery();let calls=0;f.fetchImpl=async()=>{calls++;return Response.json({error:'stale review'},{status:409});};
+  const f=delivery();let calls=0;f.fetchImpl=async()=>{calls++;return Response.json({error:'stale validation'},{status:409});};
   await assert.rejects(deliverManifestPull(f),/409/);assert.equal(calls,1);
 });
 test('trusted workflow supports ordinary merges, has no manual Apply or PR write scope, and inventory stays gated',async()=>{

@@ -4,7 +4,7 @@
 
 ## Contributor changes
 
-For occasional batches, edit only `manifest/manifest.json` in a normal PR. Obtain a maintainer's approval of the final revision, then **squash merge**. GitHub automatically requests application; the reviewed merge authorises execution without a Discord confirmation.
+For occasional batches, edit only `manifest/manifest.json` in a normal PR. Wait for successful validation, inspect the operation summary, then **squash merge** with repository write, maintain or admin access. Staff may merge their own PRs without another maintainer's approval. GitHub automatically requests application; the validated staff merge authorises execution without a Discord confirmation.
 
 Supported changes are creation, rename, parent moves, category/channel ordering, guide linking/unlinking and explicit deletion. Existing IDs and types stay stable. Preserve every existing node unless explicitly deleting it. Threads cannot move parents or be manually reordered. Categories and forums cannot map guides.
 
@@ -28,13 +28,13 @@ Deletion requires the complete existing node unchanged, in its existing location
 
 Deletion destroys the Discord destination and its content. Containers never cascade: each child needs explicit deletion or a separate move first. Limits are **50 operations and five deletions per PR**. The validation summary lists the requested operations.
 
-## Review and application
+## Validation and application
 
-Automation checks schema, guide references, operation/deletion limits, explicit intent, manifest-only scope and that the PR is based on verified applied state. The publisher independently verifies merged provenance, qualifying non-self maintainer approval of the exact head, immutable merge content, live evidence, permissions and writer ownership.
+Automation checks schema, guide references, operation/deletion limits, explicit intent, manifest-only scope and that the PR is based on verified applied state. The publisher independently verifies merged provenance, successful trusted validation of the exact head before merging, authorised human merging user, immutable merge content, live evidence, permissions and writer ownership.
 
-Reviewers must check the operation summary, guide/audience choices, destructive intent and permission inheritance. GitHub protection must require current-branch checks, dismiss stale approval and require approval of the most recent push. Those repository settings and human review are not established by JSON validation. Never bypass failed or missing checks.
+The merging staff member must check the operation summary, guide/audience choices, destructive intent and permission inheritance. Automated validation cannot establish whether those choices are appropriate. The existing validation check must pass on the final revision; no separate review approval is required. Never bypass failed or missing checks.
 
-Allow one unapplied manifest PR at a time. Wait for reconciliation before updating another structural PR; obtain fresh approval after changes. Master can briefly contain intended changes. Publishing uses its verified applied Git revision until reconciliation writes actual IDs/results back to master. External consumers must read the publisher's verified applied endpoint instead of assuming raw master is already applied.
+Allow one unapplied manifest PR at a time. Wait for reconciliation before updating another structural PR; rerun validation after changes. Master can briefly contain intended changes. Publishing uses its verified applied Git revision until reconciliation writes actual IDs/results back to master. External consumers must read the publisher's verified applied endpoint instead of assuming raw master is already applied.
 
 A failed delivery can be rerun from its existing GitHub Actions run; repeated delivery does not repeat completed operations. Partial failures require the existing publisher status/recovery procedure. Do not revert JSON to undo Discord mutations. Activation, deployment and recovery instructions belong exclusively in the [publisher management documentation](https://github.com/pvme/pvme-bot-guide-publisher/blob/master/README.md#recovery-and-rollback).
 
