@@ -77,7 +77,8 @@
         { "id": "1250785402504351869", "name": "Github Quick Guide", "type": "public_thread", "publisherManaged": true, "files": ["editor-resources/github-tutorials/github-quick-guide.txt"] },
         { "id": "1250785404505034855", "name": "Github Comprehensive Tutorial", "type": "public_thread", "publisherManaged": true, "files": ["editor-resources/github-tutorials/github-comp-tutorial.txt"] }
       ] },
-      { "id": "771436827214086154", "name": "guide-media-upload-and-request", "type": "text", "publisherManaged": false }
+      { "id": "771436827214086154", "name": "guide-media-upload-and-request", "type": "text", "publisherManaged": false },
+      { "id": "1579952007870160986", "name": "uat", "type": "forum", "publisherManaged": false, "threads": [] }
     ] },
 
     { "id": "1083205911197270098", "name": "Community Engagement", "channels": [] },
