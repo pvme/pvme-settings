@@ -53,7 +53,6 @@
     ] },
 
     { "id": "859566977333198848", "name": "Editor Resources", "channels": [
-      { "id": "1579897378989674636", "name": "manifest-uat-re2", "type": "text", "publisherManaged": false },
       { "id": "1026541958635729008", "name": "intro-to-editing", "type": "text", "publisherManaged": true, "files": ["editor-resources/intro-to-editing.txt"] },
       { "id": "1250968125436858488", "name": "intro-to-editing-continued", "type": "text", "publisherManaged": true, "files": ["editor-resources/intro-to-editing-continued.txt"] },
       { "id": "1265729557307068446", "name": "pvme-tool-links", "type": "text", "publisherManaged": false },
