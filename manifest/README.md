@@ -1,6 +1,6 @@
 # Discord manifest
 
-`manifest.json` records PvME Discord structure, ordering and guide mappings. The Manifest Manager publisher maintains verified results; staff use slash commands for routine changes and native Discord administration for renaming, moving and reordering. Other guilds have separate settings.
+`manifest.json` records PvME Discord structure, ordering and guide mappings. The Manifest Manager publisher maintains verified results; staff use slash commands for routine changes and native Discord administration for renaming, moving and reordering. When enabled, inventory captures native changes every five minutes; unchanged snapshots do not create commits. Other guilds have separate settings.
 
 ## Contributor changes
 
