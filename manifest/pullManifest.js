@@ -1,6 +1,6 @@
 // Compiles one immutable PR diff into the same bounded operations used by staff commands.
 import { validate, walkManifest, validId } from './manifest.js';
-import { buildPlan, describe, entries, fingerprint, productionGuild } from './operations.js';
+import { buildPlan, describe, discordName, entries, fingerprint, productionGuild } from './operations.js';
 
 const temporary = id => typeof id === 'string' && /^new:[a-zA-Z0-9_-]{1,64}$/.test(id);
 const hints = ['permissionSourceId', 'appliedTags', 'messageId'];
@@ -50,7 +50,7 @@ export function compileManifestPull(before, draft, id = 'github-pr', paths) {
     } else if (prior) {
       if (node.type !== prior.node.type) throw Error('Changing channel type is not supported');
       const op = { id: `edit-${node.id}`, action: 'update', channelId: node.id, expected: describe(prior) };
-      if (node.name !== prior.node.name) op.name = node.name;
+      if (node.name !== prior.node.name) op.name = discordName(node.name, node.type);
       if ((parent?.id || null) !== (prior.parent?.id || null)) {
         if (temporary(parent?.id)) throw Error('Move existing channels into a new category in a separate change');
         op.parentId = parent?.id || null;
@@ -75,7 +75,7 @@ export function compileManifestPull(before, draft, id = 'github-pr', paths) {
       operations.push({ id: `order-${parentId || 'uncategorised'}`, action: 'order', parentId, expected, ids: wanted });
   }
   for (const { node, parent } of seen.filter(e => temporary(e.node.id))) {
-    const op = { id: key(node.id), action: 'create', type: node.type || 'category', name: node.name };
+    const op = { id: key(node.id), action: 'create', type: node.type || 'category', name: discordName(node.name, node.type) };
     if (parent) op[temporary(parent.id) ? 'parentRequest' : 'parentId'] = temporary(parent.id) ? key(parent.id) : parent.id;
     if (node.publisherManaged) op.file = node.files[0];
     // Existing sibling anchors remain stable while creations acquire real Discord IDs.

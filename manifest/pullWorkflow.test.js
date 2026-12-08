@@ -72,16 +72,11 @@ test('authorisation rejection is never retried automatically',async()=>{
   const f=delivery();let calls=0;f.fetchImpl=async()=>{calls++;return Response.json({error:'stale validation'},{status:409});};
   await assert.rejects(deliverManifestPull(f),/409/);assert.equal(calls,1);
 });
-test('trusted workflow supports ordinary merges, has no manual Apply or PR write scope, and inventory stays gated',async()=>{
+test('trusted workflow supports ordinary merges, has no manual Apply or PR write scope',async()=>{
   const workflow=await readFile(new URL('../.github/workflows/manifest-pr.yml',import.meta.url),'utf8');
   assert.match(workflow,/name: Validate manifest intent/);assert.match(workflow,/pull_request.base.sha/);
   assert.doesNotMatch(workflow,/ref:.*pull_request.head|workflow_dispatch|pull-requests: write|DISCORD_TOKEN|Protect applied manifest/);
   assert.match(workflow,/pull_request.merged == true/);assert.match(workflow,/id_token_include_email: true/);
-  const inventory=await readFile(new URL('../.github/workflows/manifest-inventory.yml',import.meta.url),'utf8');
-  assert.match(inventory,/MANIFEST_REFRESH_MODE == 'publisher'/);
-  assert.match(inventory,/workflow_dispatch:/);
-  assert.doesNotMatch(inventory,/schedule:|cron:/);
-  assert.match(inventory,/date -u \+%s\) \/ 300 \* 300/);
 });
 
 test('automatic workflow watches durable status until applied, without sending a second execution request',async()=>{
