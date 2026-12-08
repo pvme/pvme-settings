@@ -79,7 +79,7 @@
       ] },
       { "id": "771436827214086154", "name": "guide-media-upload-and-request", "type": "text", "publisherManaged": false },
       { "id": "1579952007870160986", "name": "uat-2", "type": "forum", "publisherManaged": false, "threads": [
-        { "id": "1579952497219473488", "name": "uat-channel", "type": "public_thread", "publisherManaged": true, "files": ["commands/sgb.txt"] }
+        { "id": "1579952497219473488", "name": "uat-channel", "type": "public_thread", "publisherManaged": false }
       ] }
     ] },
 
