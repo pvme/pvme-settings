@@ -25,6 +25,7 @@ export function validateRequests(requests, manifest) {
             'name',
             'parentId',
             'parentRequest',
+            'beforeId',
             'permissionSourceId',
             'file',
             'messageId',
@@ -42,6 +43,8 @@ export function validateRequests(requests, manifest) {
       if (!kinds.includes(op.type) || typeof op.name !== 'string' || !op.name.trim() || op.name.length > 100)
         errors.push(`Invalid creation: ${op.id}`);
       if (op.parentId && !validId(op.parentId)) errors.push(`Unknown parent: ${op.id}`);
+      if (op.beforeId !== undefined && (!validId(op.beforeId) || op.type.endsWith('_thread')))
+        errors.push(`Invalid creation placement: ${op.id}`);
       if (op.parentRequest && !requests.operations.some((p) => p.action === 'create' && p.id === op.parentRequest))
         errors.push(`Unknown creation parent: ${op.id}`);
       if (op.parentId && op.parentRequest) errors.push(`Ambiguous parent: ${op.id}`);

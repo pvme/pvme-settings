@@ -8,13 +8,13 @@ For occasional batches, edit only `manifest/manifest.json` in a normal PR. Obtai
 
 Supported changes are creation, rename, parent moves, category/channel ordering, guide linking/unlinking and explicit deletion. Existing IDs and types stay stable. Preserve every existing node unless explicitly deleting it. Threads cannot move parents or be manually reordered. Categories and forums cannot map guides.
 
-Append new destinations to the appropriate category/group, using stable `new:<name>` IDs until Discord assigns real IDs:
+Place new channels/forums and categories at the desired position under their parent, using stable `new:<name>` IDs until Discord assigns real IDs:
 
 ```json
 {"id":"new:boss-guide","name":"boss-guide","type":"text","publisherManaged":false}
 ```
 
-Create forum posts under their forum's `threads` array with `type:"public_thread"`. New categories have `id`, `name` and `channels`. Use `publisherManaged:true` with exactly one existing guide in `files` to link a supported destination; unlink with `publisherManaged:false` and no `files`:
+Create forum posts anywhere in their forum's `threads` array with `type:"public_thread"`; Discord controls their display order, and existing posts cannot be manually reordered. New categories have `id`, `name` and `channels`. Use `publisherManaged:true` with exactly one existing guide in `files` to link a supported destination; unlink with `publisherManaged:false` and no `files`:
 
 ```json
 {"id":"100000000000000001","name":"boss-guide","type":"text","publisherManaged":true,"files":["bosses/boss-guide.txt"]}

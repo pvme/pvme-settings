@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compileManifestPull } from './pullManifest.js';
-import { entries, productionGuild as guildId } from './operations.js';
+import { entries, appliedResult, buildPlan, productionGuild as guildId } from './operations.js';
 
 const category = '100000000000000001', text = '100000000000000002', forum = '100000000000000003';
 const manifest = () => ({ schemaVersion: 1, guildId, categories: [{ id: category, name: 'Guides', channels: [
@@ -80,7 +80,6 @@ for (const [name, mutate, expected] of [
   ['false deletion', d => { d.categories[0].channels[0].delete = false; }, /delete:true/],
   ['mutated deletion target', d => { d.categories[0].channels[0].delete = true; d.categories[0].channels[0].name = 'different'; }, /original target fields/],
   ['template edit on existing channel', d => { d.categories[0].channels[0].permissionSourceId = category; }, /only permitted on new/],
-  ['new channel insertion', d => { d.categories[0].channels.unshift({ id: 'new:first', name: 'first', type: 'text', publisherManaged: false }); }, /after existing/]
 ]) test('manifest PR rejects ' + name, () => {
   const before = manifest(), draft = structuredClone(before); mutate(draft);
   assert.throws(() => compile(before, draft), expected);
@@ -100,4 +99,83 @@ test('thread reordering is rejected instead of silently omitted', () => {
     name: 'Post ' + n, type: 'public_thread', publisherManaged: false }));
   const draft = structuredClone(before); draft.categories[0].channels[1].threads.reverse();
   assert.throws(() => compile(before, draft), /Thread reordering/);
+});
+
+for (const offset of [0, 1, 2]) test('new channel insertion is accepted at sibling offset ' + offset, () => {
+  const before = manifest(), draft = structuredClone(before);
+  const siblings = draft.categories[0].channels;
+  const anchor = siblings[offset]?.id;
+  siblings.splice(offset, 0, {id:'new:inserted',name:'inserted',type:'text',publisherManaged:false});
+  const result = compile(before,draft), op = result.intent.operations.find(o=>o.action==='create');
+  assert.equal(op.beforeId,anchor);
+  assert.match(result.summary,/create:/);
+});
+
+test('mixed creations retain their reviewed order using stable existing anchors', () => {
+  const before=manifest(),draft=structuredClone(before),siblings=draft.categories[0].channels;
+  siblings.unshift({id:'new:first',name:'first',type:'text',publisherManaged:false},
+    {id:'new:second',name:'second',type:'forum',publisherManaged:false,threads:[]});
+  siblings.splice(3,0,{id:'new:middle',name:'middle',type:'text',publisherManaged:false});
+  assert.deepEqual(compile(before,draft).intent.operations.filter(o=>o.action==='create').map(o=>[o.id,o.beforeId]),
+    [['new-first',text],['new-second',text],['new-middle',forum]]);
+});
+
+test('new categories can precede existing categories with nested children', () => {
+  const before=manifest(),draft=structuredClone(before);
+  draft.categories.unshift({id:'new:section',name:'Section',permissionSourceId:category,channels:[
+    {id:'new:child',name:'child',type:'text',publisherManaged:false}]});
+  const operations=compile(before,draft).intent.operations;
+  assert.equal(operations[0].beforeId,category);
+  assert.equal(operations[1].parentRequest,'new-section');
+});
+
+test('new forum posts can appear anywhere in JSON without promising manual Discord thread ordering', () => {
+  const before=manifest();before.categories[0].channels[1].threads=[
+    {id:'100000000000000004',name:'Existing',type:'public_thread',publisherManaged:false}];
+  const draft=structuredClone(before);draft.categories[0].channels[1].threads.unshift(
+    {id:'new:post',name:'Post',type:'public_thread',publisherManaged:false});
+  const op=compile(before,draft).intent.operations.find(o=>o.action==='create');
+  assert.equal(op.beforeId,undefined);
+});
+
+test('reconciliation applies existing reorder before positively completed creation placement', () => {
+  const before=manifest(),draft=structuredClone(before),assigned='100000000000000099';
+  draft.categories[0].channels.reverse();draft.categories[0].channels.splice(1,0,
+    {id:'new:inserted',name:'inserted',type:'text',publisherManaged:false});
+  const {built,intent}=compile(before,draft),state={operations:{
+    ['test-pr:order:'+category+'/text']:{status:'done'},
+    'request:new-inserted':{status:'done',result:assigned},
+    'placement:new-inserted':{status:'done'}
+  }};
+  assert.deepEqual(appliedResult(before,built.desired,built.requests,state,intent.id,true).categories[0].channels.map(n=>n.id),[forum,assigned,text]);
+  state.operations['placement:new-inserted'].status='started';
+  assert.deepEqual(appliedResult(before,built.desired,built.requests,state,intent.id,false).categories[0].channels.map(n=>n.id),[forum,text,assigned]);
+});
+
+test('placement references must name a retained sibling and cannot position threads', () => {
+  const before=manifest();before.uncategorised.push({id:'100000000000000009',name:'Elsewhere',type:'text',publisherManaged:false});
+  for(const patch of [{beforeId:'missing'},{beforeId:'100000000000000009'},
+    {type:'public_thread',parentId:forum,beforeId:text}]) {
+    assert.throws(()=>buildPlan(before,{version:1,guildId,id:'placement',operations:[
+      {id:'new-one',action:'create',type:'text',name:'new',parentId:category,...patch}]}),/placement|sibling/);
+  }
+});
+
+test('uncategorised channels support insertion before an existing sibling', () => {
+  const before=manifest();before.uncategorised=[{id:'100000000000000009',name:'existing',type:'text',publisherManaged:false}];
+  const draft=structuredClone(before);draft.uncategorised.unshift({id:'new:root',name:'root',type:'text',publisherManaged:false,permissionSourceId:text});
+  assert.equal(compile(before,draft).intent.operations[0].beforeId,'100000000000000009');
+});
+
+test('partial reconciliation retains completed placement without inventing an uncertain sibling ID', () => {
+  const before=manifest(),draft=structuredClone(before),assigned='100000000000000099';
+  draft.categories[0].channels.unshift({id:'new:first',name:'first',type:'text',publisherManaged:false},
+    {id:'new:second',name:'second',type:'text',publisherManaged:false});
+  const {built,intent}=compile(before,draft),state={operations:{
+    'request:new-first':{status:'done',result:assigned},'placement:new-first':{status:'done'},
+    'request:new-second':{status:'started'}
+  }};
+  const result=appliedResult(before,built.desired,built.requests,state,intent.id,false);
+  assert.deepEqual(result.categories[0].channels.map(n=>n.id),[assigned,text,forum]);
+  assert.deepEqual(result.categories[0].channels[1].files,['old.txt']);
 });
