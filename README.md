@@ -11,7 +11,7 @@ Each directory is an independent project with its own dependencies and documenta
 
 | Data | Purpose | Development Guide |
 | --- | --- | --- |
-| [manifest.json](https://raw.githubusercontent.com/pvme/pvme-settings/master/manifest/manifest.json) | Discord structure and guide mapping intent; applied state is served by the publisher | [Manifest](manifest/README.md) |
+| [manifest.json](https://raw.githubusercontent.com/pvme/pvme-settings/master/manifest/manifest.json) | Discord structure and guide mapping used by publisher bot | [Manifest](manifest/README.md) |
 | [users.json](https://raw.githubusercontent.com/pvme/pvme-settings/settings/users/users.json) | Discord user names and IDs | [Users](discord_users/README.md) |
 | [channels.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/channels.json) | Legacy public channel/forum-post names and IDs | [Channels](discord_settings/README.md) |
 | [roles.json](https://raw.githubusercontent.com/pvme/pvme-settings/pvme-discord/roles.json) | Discord role names and IDs | [Roles](discord_settings/README.md) |
