@@ -11200,12 +11200,6 @@
           "emoji_server": "44"
         },
         {
-          "name": "Dazing shot",
-          "id": "dazing",
-          "emoji_id": "1580545175518974063",
-          "emoji_server": "44"
-        },
-        {
           "name": "deadshot",
           "id": "deadshot",
           "emoji_id": "1478061860371828929",
@@ -11232,12 +11226,6 @@
           "emoji_server": "44"
         },
         {
-          "name": "Demoralise",
-          "id": "demoralise",
-          "emoji_id": "1580545151615373473",
-          "emoji_server": "44"
-        },
-        {
           "name": "Escape",
           "id": "escape",
           "id_aliases": [
@@ -11253,21 +11241,6 @@
           "emoji_server": "44"
         },
         {
-          "name": "Fragmentation shot",
-          "id": "frag",
-          "id_aliases": [
-            "fragshot"
-          ],
-          "emoji_id": "1580545085949354085",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Fragmentation shot lunge",
-          "id": "fragshotlunge",
-          "emoji_id": "1580545069348560946",
-          "emoji_server": "44"
-        },
-        {
           "name": "galeshot",
           "id": "galeshot",
           "id_aliases": [
@@ -11277,18 +11250,7 @@
           "emoji_id": "1478061864943616122",
           "emoji_server": "44"
         },
-        {
-          "name": "Greater dazing Shot",
-          "id": "mds",
-          "id_aliases": [
-            "gdazingshot",
-            "greaterdazing",
-            "greaterdazingshot",
-            "gdazing"
-          ],
-          "emoji_id": "1580545053414396114",
-          "emoji_server": "44"
-        },
+
         {
           "name": "Greater Death's Swiftness",
           "id": "gdeathsswift",
@@ -11338,24 +11300,6 @@
           "name": "Incendiary shot",
           "id": "incend",
           "emoji_id": "1580544952704704702",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Lesser Dazing Shot",
-          "id": "lesserdazing",
-          "emoji_id": "1580544930835861635",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Lesser Needle Strike",
-          "id": "lesserneedle",
-          "emoji_id": "1580544908987469834",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Needle strike",
-          "id": "needle",
-          "emoji_id": "1580545053414396114",
           "emoji_server": "44"
         },
         {
@@ -11487,21 +11431,6 @@
           "image": "p7Ir6l2tkR.png"
         },
         {
-          "name": "Rout",
-          "id": "rout",
-          "emoji_id": "1580544794147561522",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Salt the wound",
-          "id": "stw",
-          "id_aliases": [
-            "saltthewound"
-          ],
-          "emoji_id": "1580544354844680344",
-          "emoji_server": "44"
-        },
-        {
           "name": "Shadow tendrils",
           "id": "shadowtend",
           "id_aliases": [
@@ -11525,23 +11454,6 @@
           "emoji_id": "1478061857486143498",
           "emoji_server": "44"
         },
-        {
-          "name": "Tight bindings",
-          "id": "tight",
-          "emoji_id": "1580544334640455790",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Tight bindings flank",
-          "id": "tightbindingsflank",
-          "emoji_id": "1580544312201183323",
-          "emoji_server": "44"
-        },
-        {
-          "name": "Unload",
-          "id": "unload",
-          "emoji_id": "1580544288465363054",
-          "emoji_server": "44"
         }
       ]
     },
