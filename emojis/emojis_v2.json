@@ -11203,7 +11203,7 @@
           "name": "Dazing shot",
           "id": "dazing",
           "emoji_id": "1580545175518974063",
-          "emoji_server": "17"
+          "emoji_server": "44"
         },
         {
           "name": "deadshot",
@@ -11235,7 +11235,7 @@
           "name": "Demoralise",
           "id": "demoralise",
           "emoji_id": "1580545151615373473",
-          "emoji_server": "17"
+          "emoji_server": "44"
         },
         {
           "name": "Escape",
@@ -11344,7 +11344,7 @@
           "name": "Lesser Dazing Shot",
           "id": "lesserdazing",
           "emoji_id": "1580544930835861635",
-          "emoji_server": "41"
+          "emoji_server": "44"
         },
         {
           "name": "Lesser Needle Strike",
@@ -11465,7 +11465,7 @@
             "rapidfire"
           ],
           "emoji_id": "1580544820550836284",
-          "emoji_server": "17"
+          "emoji_server": "44"
         },
         {
           "name": "ricochet",
