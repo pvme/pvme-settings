@@ -47,9 +47,7 @@
       { "id": "799648976168288256", "name": "editing-staff-channel", "type": "text", "publisherManaged": false },
       { "id": "1088641828921815040", "name": "tool-development", "type": "text", "publisherManaged": false },
       { "id": "779851569394090035", "name": "website", "type": "text", "publisherManaged": false },
-      { "id": "724323531948556369", "name": "github-log", "type": "text", "publisherManaged": false },
-      { "id": "1433899639773597707", "name": "test1", "type": "text", "publisherManaged": true, "files": ["testing/telos_basic_test.txt"] },
-      { "id": "1433899667430576189", "name": "test2", "type": "text", "publisherManaged": true, "files": ["testing/telos_mechs_test.txt"] }
+      { "id": "724323531948556369", "name": "github-log", "type": "text", "publisherManaged": false }
     ] },
 
     { "id": "859566977333198848", "name": "Editor Resources", "channels": [
