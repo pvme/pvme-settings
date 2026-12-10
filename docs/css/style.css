@@ -120,7 +120,7 @@
 .emoji-card-preview img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
 .emoji-card-content { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .emoji-card h2 { font-size: 1rem; line-height: 1.4; font-weight: 650; margin: 0 0 .25rem; }
-.emoji-card button.copyable { display: inline; padding: 0; color: inherit; text-align: left; background: none; border: none; font: inherit; overflow-wrap: anywhere; }
+#nav-emojis button.copyable { display: inline; padding: 0; color: inherit; text-align: left; background: none; border: none; font: inherit; overflow-wrap: anywhere; }
 .emoji-card code { color: #ec8bc4; }
 .emoji-card details { margin-top: .6rem; font-size: .875rem; color: #b9c0cf; }
 .emoji-card summary { cursor: pointer; }
@@ -128,7 +128,7 @@
 .emoji-card-data dt, .emoji-card-data dd { display: inline; margin: 0; }
 .emoji-card-data dt, .emoji-card-content > div > strong { font-weight: 700; color: #e3e7f0; }
 .emoji-card-actions { display: grid; gap: .5rem; margin-top: .75rem; padding-top: .65rem; border-top: 1px solid #3a3e48; }
-.emoji-card .emoji-card-actions button { color: #bac7ff; text-decoration: underline; text-underline-offset: .2rem; }
+#nav-emojis .emoji-card-actions button, #nav-emojis .emoji-copy-actions button { color: #bac7ff; text-decoration: underline; text-underline-offset: .2rem; }
 @media (max-width: 1199px) { .emoji-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 991px) { .emoji-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
@@ -241,6 +241,12 @@ html {
 
 .copyable {
   cursor: pointer;
+}
+
+/* Copy feedback must not intercept hover or clicks on nearby fields. */
+.emoji-copy-popover,
+.emoji-copy-popover * {
+  pointer-events: none;
 }
 
 .copyable:hover {
