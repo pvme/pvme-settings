@@ -376,7 +376,8 @@
         { "id": "1498973186338062406", "name": "Amascut 1000% Magic-Melee (Hybrid DPS)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/amascut/amascut-1000-magic-melee-dps.txt"] },
         { "id": "1499637519883571230", "name": "Amascut 2000% Magic-Melee (Hybrid Base)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/amascut/amascut-2000-magic-melee-base.txt"] },
         { "id": "1504185901956333769", "name": "Amascut 1000%-2000% Necromancy (DPS)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/amascut/amascut-1000-2000-necromancy.txt"] },
-        { "id": "1577443147774951445", "name": "Amascut 1000% Trio", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/amascut/amascut-1000-trio.txt"] }
+        { "id": "1577443147774951445", "name": "Amascut 1000% Trio", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/amascut/amascut-1000-trio.txt"] },
+        { "id": "1580555759526084630", "name": "Amascut Unorthadox", "type": "public_thread", "publisherManaged": true, "files": ["combat-achievements/amascut_uo.txt"] }
       ] },
       { "id": "1020025399079600178", "name": "angel-of-death-7s", "type": "forum", "publisherManaged": false, "threads": [
         { "id": "1252553011474206780", "name": "AoD Mechanics", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/angel-of-death-7s/mechanics.txt"] },

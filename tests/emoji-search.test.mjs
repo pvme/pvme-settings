@@ -147,7 +147,7 @@ test('cards are the default with ID below name and remaining metadata inside det
   assert.equal(content.querySelector('details').open, false);
   assert.equal(w.document.querySelector('.emoji-card img').getAttribute('src'), 'https://img.pvme.io/images/wand.png');
   w.document.querySelector('.emoji-card [data-copy="icewand"]').click();
-  w.document.querySelector('.emoji-card [aria-label="Copy Discord icon"]').click();
+  w.document.querySelector('.emoji-card [aria-label="Copy Discord emoji"]').click();
   assert.deepEqual(copied, ['icewand', '<:icewand:123>']);
   change('filter-category', 'Pets');
   assert.equal(w.document.querySelector('.emoji-card h2').textContent, 'Pet');
@@ -160,3 +160,40 @@ test('cards are the default with ID below name and remaining metadata inside det
   assert.equal(w.document.getElementById('emoji-cards').hidden, false);
   w.close();
 });
+
+for (const layout of ['rows', 'cards']) {
+  test(`${layout} copy controls copy individual metadata and separate Discord code and image URL`, () => {
+    const { w } = setup(`?view=${layout}`);
+    const copied = [];
+    Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: value => copied.push(value) } });
+    w.bootstrap.Popover.getInstance = () => null;
+    const container = w.document.querySelector(layout === 'rows' ? '#table-emojis tbody tr' : '.emoji-card');
+    const expected = [
+      ['Copy name: Ice wand', 'Ice wand'],
+      ['Copy ID: icewand', 'icewand'],
+      ['Copy category: Gear - Magic', 'Gear - Magic'],
+      ['Copy aliases: frost', 'frost'],
+      ['Copy Discord ID: 123', '123'],
+      ['Copy Discord server: 2', '2'],
+      ['Copy image filename: wand.png', 'wand.png'],
+      ['Copy preset type: item', 'item'],
+      ['Copy preset slot: 4', '4'],
+      ['Copy Discord emoji', '<:icewand:123>'],
+      ['Copy PVME image URL', 'https://img.pvme.io/images/wand.png'],
+    ];
+    for (const [label] of expected) {
+      const button = [...container.querySelectorAll('button')].find(el => el.getAttribute('aria-label') === label);
+      assert.ok(button, label);
+      button.click();
+    }
+    assert.deepEqual(copied, expected.map(([, value]) => value));
+    const zeroSlot = w.document.querySelector('[aria-label="Copy preset slot: 0"]');
+    assert.ok(zeroSlot);
+    zeroSlot.click();
+    assert.equal(copied.at(-1), '0');
+    const pet = w.document.querySelectorAll(layout === 'rows' ? '#table-emojis tbody tr' : '.emoji-card')[2];
+    assert.equal(pet.querySelector('[aria-label="Copy Discord emoji"]'), null);
+    assert.equal(pet.querySelector('[data-copy="undefined"]'), null);
+    w.close();
+  });
+}
