@@ -11173,20 +11173,20 @@
         {
           "name": "Binding shot",
           "id": "bindingshot",
-          "emoji_id": "535541306563231790",
+          "emoji_id": "1580545272663113728",
           "emoji_server": "17"
         },
         {
           "name": "Binding shot flank",
           "id": "bindingshotflank",
-          "emoji_id": "867678153400647701",
+          "emoji_id": "1580545250907390042",
           "emoji_server": "26",
           "image": "h5fMaoibME.png"
         },
         {
           "name": "Bombard",
           "id": "bombard",
-          "emoji_id": "535541306391265284",
+          "emoji_id": "1580545223208083537",
           "emoji_server": "17"
         },
         {
@@ -11196,13 +11196,13 @@
             "corrshot",
             "cshot"
           ],
-          "emoji_id": "535541306294796299",
+          "emoji_id": "1580545197920489582",
           "emoji_server": "17"
         },
         {
           "name": "Dazing shot",
           "id": "dazing",
-          "emoji_id": "535541307142307860",
+          "emoji_id": "1580545175518974063",
           "emoji_server": "17"
         },
         {
@@ -11234,7 +11234,7 @@
         {
           "name": "Demoralise",
           "id": "demoralise",
-          "emoji_id": "535541258559553546",
+          "emoji_id": "1580545151615373473",
           "emoji_server": "17"
         },
         {
@@ -11243,13 +11243,13 @@
           "id_aliases": [
             "esc"
           ],
-          "emoji_id": "535541258832052231",
+          "emoji_id": "1580545125539381398",
           "emoji_server": "17"
         },
         {
           "name": "Escape mobile",
           "id": "escapemobile",
-          "emoji_id": "867678153769877514",
+          "emoji_id": "1580545103355973672",
           "emoji_server": "26"
         },
         {
@@ -11258,13 +11258,13 @@
           "id_aliases": [
             "fragshot"
           ],
-          "emoji_id": "535541273755385885",
+          "emoji_id": "1580545085949354085",
           "emoji_server": "17"
         },
         {
           "name": "Fragmentation shot lunge",
           "id": "fragshotlunge",
-          "emoji_id": "867678154021273600",
+          "emoji_id": "1580545069348560946",
           "emoji_server": "26"
         },
         {
@@ -11286,7 +11286,7 @@
             "greaterdazingshot",
             "gdazing"
           ],
-          "emoji_id": "535541259033378827",
+          "emoji_id": "1580545053414396114",
           "emoji_server": "17"
         },
         {
@@ -11296,13 +11296,13 @@
             "greaterdeathsswift",
             "gswift"
           ],
-          "emoji_id": "994644354536837121",
+          "emoji_id": "1580545034606874685",
           "emoji_server": "31"
         },
         {
           "name": "Greater ricochet",
           "id": "grico",
-          "emoji_id": "787904334812807238",
+          "emoji_id": "1580545017326346292",
           "emoji_server": "15"
         },
         {
@@ -11311,7 +11311,7 @@
           "id_aliases": [
             "swiftgrico"
           ],
-          "emoji_id": "1022926109597237329",
+          "emoji_id": "1580544974326472785",
           "emoji_server": "34"
         },
         {
@@ -11321,7 +11321,7 @@
             "carominggrico",
             "cgrico"
           ],
-          "emoji_id": "867678153966878740",
+          "emoji_id": "1580544996312879205",
           "emoji_server": "26",
           "image": "xxAEFTCt76.png"
         },
@@ -11337,25 +11337,25 @@
         {
           "name": "Incendiary shot",
           "id": "incend",
-          "emoji_id": "535541258429661215",
+          "emoji_id": "1580544952704704702",
           "emoji_server": "17"
         },
         {
           "name": "Lesser Dazing Shot",
           "id": "lesserdazing",
-          "emoji_id": "1217207447748608131",
+          "emoji_id": "1580544930835861635",
           "emoji_server": "41"
         },
         {
           "name": "Lesser Needle Strike",
           "id": "lesserneedle",
-          "emoji_id": "1217207449082138636",
+          "emoji_id": "1580544908987469834",
           "emoji_server": "41"
         },
         {
           "name": "Needle strike",
           "id": "needle",
-          "emoji_id": "535541259108876293",
+          "emoji_id": "1580545053414396114",
           "emoji_server": "17"
         },
         {
@@ -11443,7 +11443,7 @@
             "piercing",
             "piercing_shot"
           ],
-          "emoji_id": "1478061863723073636",
+          "emoji_id": "1580545053414396114",
           "emoji_server": "44"
         },
         {
@@ -11464,7 +11464,7 @@
           "id_aliases": [
             "rapidfire"
           ],
-          "emoji_id": "535541270521708566",
+          "emoji_id": "1580544820550836284",
           "emoji_server": "17"
         },
         {
@@ -11489,7 +11489,7 @@
         {
           "name": "Rout",
           "id": "rout",
-          "emoji_id": "535541259268521994",
+          "emoji_id": "1580544794147561522",
           "emoji_server": "17"
         },
         {
@@ -11498,7 +11498,7 @@
           "id_aliases": [
             "saltthewound"
           ],
-          "emoji_id": "535541259109138463",
+          "emoji_id": "1580544354844680344",
           "emoji_server": "17"
         },
         {
@@ -11507,7 +11507,7 @@
           "id_aliases": [
             "shadowtendrils"
           ],
-          "emoji_id": "642713547142332416",
+          "emoji_id": "1580544774853754910",
           "emoji_server": "17"
         },
         {
@@ -11528,19 +11528,19 @@
         {
           "name": "Tight bindings",
           "id": "tight",
-          "emoji_id": "535541275957657600",
+          "emoji_id": "1580544334640455790",
           "emoji_server": "17"
         },
         {
           "name": "Tight bindings flank",
           "id": "tightbindingsflank",
-          "emoji_id": "867678154096640010",
+          "emoji_id": "1580544312201183323",
           "emoji_server": "26"
         },
         {
           "name": "Unload",
           "id": "unload",
-          "emoji_id": "535541258664411169",
+          "emoji_id": "1580544288465363054",
           "emoji_server": "17"
         }
       ]
