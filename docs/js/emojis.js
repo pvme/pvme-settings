@@ -31,23 +31,25 @@ function emojiRow(emoji) {
   return `
     <tr>
       <td><div class="d-flex flex-column gap-1">
-        <strong>${emoji.name}</strong>
-        <small class="text-muted">${escapeAttr(emoji.category || '')}</small>
-        <div ${copyCell(emoji.id)}><small class="text-muted">ID:</small> <code>${emoji.id}</code></div>
-        <div ${copyCell(aliasesText !== '–' ? aliasesText : null)}><small class="text-muted">Aliases: ${aliasesText}</small></div>
+        <strong>${copyButton(emoji.name, emoji.name, 'name')}</strong>
+        <small class="text-muted">${emoji.category ? copyButton(emoji.category, emoji.category, 'category') : ''}</small>
+        <div><small class="text-muted">ID:</small> <code>${copyButton(emoji.id, emoji.id, 'ID')}</code></div>
+        <div><small class="text-muted">Aliases: ${emoji.id_aliases?.length ? copyButton(aliasesText, aliasesText, 'aliases') : aliasesText}</small></div>
       </div></td>
       <td><div class="d-flex flex-column gap-1">${emoji.emoji_id ? `
         <img class="disc-emoji" src="https://cdn.discordapp.com/emojis/${emoji.emoji_id}.png" width="32" height="32">
-        <div ${copyCell(`<:${emoji.id}:${emoji.emoji_id}>`)}><code>${emoji.emoji_id}</code></div>
-        <small class="text-muted">Server ${emoji.emoji_server}</small>` : '–'}
+        <div><code>${copyButton(emoji.emoji_id, emoji.emoji_id, 'Discord ID')}</code></div>
+        <small class="text-muted">Server ${copyButton(emoji.emoji_server, emoji.emoji_server, 'Discord server')}</small>
+        <div class="emoji-copy-actions">${copyButton('Copy Discord emoji', `<:${emoji.id}:${emoji.emoji_id}>`)}</div>` : '–'}
       </div></td>
       <td><div class="d-flex flex-column gap-1">${emoji.image ? `
         <img src="https://img.pvme.io/images/${emoji.image}" width="32" height="32">
-        <div ${copyCell(`https://img.pvme.io/images/${emoji.image}`)}><code>${emoji.image}</code></div>` : '–'}
+        <div><code>${copyButton(emoji.image, emoji.image, 'image filename')}</code></div>
+        <div class="emoji-copy-actions">${copyButton('Copy PVME image URL', `https://img.pvme.io/images/${emoji.image}`)}</div>` : '–'}
       </div></td>
       <td><div class="d-flex flex-column gap-1">
-        ${emoji.preset_slot != null ? `<small><strong>${ITEM_TYPE_LABELS[emoji.preset_slot] ?? `Slot ${emoji.preset_slot}`}</strong></small>` : ''}
-        ${emoji.preset_type ? `<small class="text-muted">Type: ${emoji.preset_type}</small>` : ''}
+        ${emoji.preset_slot != null ? `<small><strong>${copyButton(`${ITEM_TYPE_LABELS[emoji.preset_slot] ?? 'Slot'} (${emoji.preset_slot})`, emoji.preset_slot, 'preset slot')}</strong></small>` : ''}
+        ${emoji.preset_type ? `<small class="text-muted">Type: ${copyButton(emoji.preset_type, emoji.preset_type, 'preset type')}</small>` : ''}
       </div></td>
     </tr>`;
 }
@@ -71,22 +73,21 @@ function applyEmojiFilter() {
 
 function emojiCard(emoji) {
   const image = emoji.image ? `https://img.pvme.io/images/${emoji.image}` : emoji.emoji_id ? `https://cdn.discordapp.com/emojis/${emoji.emoji_id}.png` : '';
-  const copyButton = (label, value) => `<button type="button" ${copyCell(value)} aria-label="${escapeAttr(label.startsWith('Copy ') ? label : `Copy ${label}`)}">${escapeAttr(label)}</button>`;
   const detail = (label, value) => `<div><dt>${label}:</dt> <dd>${value}</dd></div>`;
   return `<article class="emoji-card">
     <div class="emoji-card-preview">${image ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(emoji.name)}" loading="lazy" width="64" height="64">` : '<span class="text-muted">No image</span>'}</div>
     <div class="emoji-card-content">
-      <h2>${escapeAttr(emoji.name)}</h2>
-      <div><strong>ID:</strong> <code>${copyButton(emoji.id, emoji.id)}</code></div>
+      <h2>${copyButton(emoji.name, emoji.name, 'name')}</h2>
+      <div><strong>ID:</strong> <code>${copyButton(emoji.id, emoji.id, 'ID')}</code></div>
       <details><summary>Details &amp; copy</summary><dl class="emoji-card-data">
-        ${detail('Category', escapeAttr(emoji.category || 'Uncategorised'))}
-        ${emoji.id_aliases?.length ? detail('Aliases', copyButton(emoji.id_aliases.join(', '), emoji.id_aliases.join(', '))) : ''}
-        ${emoji.emoji_id ? detail('Discord server', escapeAttr(emoji.emoji_server)) + detail('Discord ID', escapeAttr(emoji.emoji_id)) : ''}
-        ${emoji.image ? detail('Image', escapeAttr(emoji.image)) : ''}
-        ${emoji.preset_type ? detail('Preset type', escapeAttr(emoji.preset_type)) : ''}
-        ${emoji.preset_slot != null ? detail('Preset slot', escapeAttr(ITEM_TYPE_LABELS[emoji.preset_slot] ?? emoji.preset_slot)) : ''}
+        ${detail('Category', emoji.category ? copyButton(emoji.category, emoji.category, 'category') : 'Uncategorised')}
+        ${emoji.id_aliases?.length ? detail('Aliases', copyButton(emoji.id_aliases.join(', '), emoji.id_aliases.join(', '), 'aliases')) : ''}
+        ${emoji.emoji_id ? detail('Discord server', copyButton(emoji.emoji_server, emoji.emoji_server, 'Discord server')) + detail('Discord ID', copyButton(emoji.emoji_id, emoji.emoji_id, 'Discord ID')) : ''}
+        ${emoji.image ? detail('Image', copyButton(emoji.image, emoji.image, 'image filename')) : ''}
+        ${emoji.preset_type ? detail('Preset type', copyButton(emoji.preset_type, emoji.preset_type, 'preset type')) : ''}
+        ${emoji.preset_slot != null ? detail('Preset slot', copyButton(`${ITEM_TYPE_LABELS[emoji.preset_slot] ?? 'Slot'} (${emoji.preset_slot})`, emoji.preset_slot, 'preset slot')) : ''}
       </dl><div class="emoji-card-actions">
-        ${emoji.emoji_id ? copyButton('Copy Discord icon', `<:${emoji.id}:${emoji.emoji_id}>`) : ''}
+        ${emoji.emoji_id ? copyButton('Copy Discord emoji', `<:${emoji.id}:${emoji.emoji_id}>`) : ''}
         ${emoji.image ? copyButton('Copy PVME image URL', `https://img.pvme.io/images/${emoji.image}`) : ''}
       </div></details>
     </div>
@@ -226,9 +227,14 @@ function setupPagination() {
   paginationObserver.observe(sentinel);
 }
 
+function copyButton(label, value, field) {
+  const description = field ? `Copy ${field}: ${value}` : label;
+  return `<button type="button" ${copyCell(value)} aria-label="${escapeAttr(description)}">${escapeAttr(label)}</button>`;
+}
+
 function copyCell(value) {
-  if (!value) return '';
-  return `class="copyable" role="button" data-copy="${escapeAttr(value)}" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-placement="top" data-bs-content="Copy"`;
+  if (value == null || value === '') return '';
+  return `class="copyable" role="button" data-copy="${escapeAttr(value)}" data-bs-toggle="popover" data-bs-custom-class="emoji-copy-popover" data-bs-trigger="hover" data-bs-placement="top" data-bs-content="Copy"`;
 }
 
 function escapeAttr(value) {
