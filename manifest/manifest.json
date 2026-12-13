@@ -457,7 +457,8 @@
         { "id": "1560147854318899363", "name": "GBK Basic Guide", "type": "public_thread", "publisherManaged": true, "files": ["basic-guides/ghrazi-blood-knights.txt"] },
         { "id": "1569994695948509298", "name": "GBK Solo 100% (Ranged-Melee Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/ghrazi-blood-knights/gbk-solo-100-ranged-melee.txt"] },
         { "id": "1569997287868866631", "name": "GBK Duo 100% (Ranged-Melee Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/ghrazi-blood-knights/gbk-duo-100-ranged-melee.txt"] },
-        { "id": "1575028943051038740", "name": "GBK Solo 2000% (Melee-Ranged Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/ghrazi-blood-knights/gbk-solo-2000-melee-ranged.txt"] }
+        { "id": "1575028943051038740", "name": "GBK Solo 2000% (Melee-Ranged Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/ghrazi-blood-knights/gbk-solo-2000-melee-ranged.txt"] },
+        { "id": "1581805567809294376", "name": "GBK Solo 100% (Ranged-Melee Hybrid No Deci)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/ghrazi-blood-knights/gbk-solo-100- Melee - Ranged.txt"] }
       ] },
       { "id": "1545172991535747193", "name": "giant-mole", "type": "forum", "publisherManaged": false, "threads": [
         { "id": "1545175051727405099", "name": "Giant Mole Basic Guide", "type": "public_thread", "publisherManaged": true, "files": ["basic-guides/giant-mole-basic.txt"] },
