@@ -13261,7 +13261,7 @@
           "name": "Hungry Like the Wolf",
           "id": "hungrylikethewolf",
           "emoji_id": "1516269344106086492",
-          "emoji_server": "35",
+          "emoji_server": "34",
           "image": "aRFv6nSURv.png",
           "preset_type": "relic"
         },
@@ -22328,6 +22328,48 @@
           "image": "E8OOdBb.png",
           "preset_slot": 1,
           "preset_type": "item"
+        },
+        {
+          "name": "basefrogy",
+          "id": "basefrogy",
+          "emoji_id": "1236076486151372925",
+          "emoji_server": "50"
+        },
+        {
+          "name": "bonkfrogy",
+          "id": "bonkfrogy",
+          "emoji_id": "1236076524717998090",
+          "emoji_server": "50"
+        },
+        {
+          "name": "cruorfrogy",
+          "id": "cruorfrogy",
+          "emoji_id": "1236076207200669716",
+          "emoji_server": "50"
+        },
+        {
+          "name": "freefrogy",
+          "id": "freefrogy",
+          "emoji_id": "1236076501263450183",
+          "emoji_server": "50"
+        },
+        {
+          "name": "fumusfrogy",
+          "id": "fumusfrogy",
+          "emoji_id": "1236076241820450968",
+          "emoji_server": "50"
+        },
+        {
+          "name": "glaciesfrogy",
+          "id": "glaciesfrogy",
+          "emoji_id": "1236076268131450910",
+          "emoji_server": "50"
+        },
+        {
+          "name": "umbrafrogy",
+          "id": "umbrafrogy",
+          "emoji_id": "1236076295675183104",
+          "emoji_server": "50"
         }
       ]
     }
