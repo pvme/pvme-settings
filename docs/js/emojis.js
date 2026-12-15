@@ -237,6 +237,14 @@ function copyCell(value) {
   return `class="copyable" role="button" data-copy="${escapeAttr(value)}" data-bs-toggle="popover" data-bs-custom-class="emoji-copy-popover" data-bs-trigger="hover" data-bs-placement="top" data-bs-content="Copy"`;
 }
 
+export function tableIcon(emoji, { lazy = false } = {}) {
+  const name = escapeAttr(emoji.name);
+  const src = emoji.emoji_id
+    ? `https://cdn.discordapp.com/emojis/${emoji.emoji_id}.webp?v=1`
+    : `https://img.pvme.io/images/${emoji.image}`;
+  return `<img title="${name}" alt="${name}" class="disc-emoji" ${lazy ? 'loading="lazy"' : ''} src="${escapeAttr(src)}">`;
+}
+
 function escapeAttr(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }

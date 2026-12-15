@@ -1,5 +1,6 @@
 import { populateServers } from './servers.js';
-import { populateEmojis, refreshEmojiHeaderCount, selectSearchEmoji } from './emojis.js';
+import { populateCategories } from './categories.js';
+import { populateEmojis, refreshEmojiHeaderCount, selectSearchEmoji, tableIcon } from './emojis.js';
 import { initContributions } from './contribution/ui.mjs';
 
 let serverCount = 0;
@@ -22,7 +23,11 @@ async function populateTables() {
   const emojiServerTableData = getEmojiServerTableData(emojisJSON);
 
   populateEmojis(emojiServerTableData.emojis);
-  populateServers(emojiServerTableData.servers);
+  populateServers(emojiServerTableData.servers, emojisJSON.categories);
+  const categoriesTab = document.getElementById('categories');
+  const renderCategories = () => populateCategories(emojisJSON.categories);
+  if (categoriesTab.classList.contains('active')) renderCategories();
+  else categoriesTab.addEventListener('show.bs.tab', renderCategories, { once: true });
   serverCount = Object.keys(emojiServerTableData.servers).length;
   await initContributions(emojisJSON, assets);
 }
@@ -46,13 +51,7 @@ function getEmojiServerTableData(emojisJSON) {
       });
 
       if (emoji.emoji_id && emoji.emoji_server in servers) {
-        servers[emoji.emoji_server].emojis.push(
-          `<img
-            title="${emoji.name}"
-            class="disc-emoji"
-            src="https://cdn.discordapp.com/emojis/${emoji.emoji_id}.webp?v=1"
-          >`
-        );
+        servers[emoji.emoji_server].emojis.push(tableIcon(emoji));
       }
     }
   }
@@ -156,4 +155,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupSearchListener();
   restoreStateFromURL();
   setupTabListeners();
+  window.addEventListener('hashchange', restoreStateFromURL);
 });

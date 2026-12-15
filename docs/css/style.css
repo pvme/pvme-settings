@@ -161,6 +161,42 @@
   vertical-align: middle;
 }
 
+#table-servers { width: 100%; table-layout: fixed; }
+#table-servers th:first-child { width: 5rem; text-align: center; padding-inline: .75rem; }
+#table-servers tbody tr > * { padding-block: 1rem; vertical-align: middle; }
+#table-servers .server-icons { display: flex; flex-wrap: wrap; gap: .625rem .25rem; }
+
+#table-servers .disc-emoji {
+  width: 1.75rem;
+  height: 1.75rem !important;
+}
+
+#table-categories { table-layout: fixed; }
+#table-categories th:first-child { overflow-wrap: anywhere; }
+#table-categories tbody th { font-weight: 700; }
+#table-categories :is(th, td):nth-child(n+2):nth-child(-n+3) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 768px) {
+  #table-categories th:first-child { width: 18%; }
+  #table-categories th:nth-child(2) { width: 6rem; }
+  #table-categories th:nth-child(3) { width: 4rem; }
+}
+
+@media (max-width: 767px) {
+  #table-categories, #table-categories thead, #table-categories tbody { display: block; }
+  #table-categories tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.75rem 3rem;
+    font-size: .875rem;
+  }
+  #table-categories tr > * { padding: .35rem; }
+  #table-categories thead th:last-child { position: absolute; clip-path: inset(50%); }
+  #table-categories tbody td:last-child { grid-column: 1 / -1; font-size: 1rem; }
+  #table-categories tbody tr > :not(:last-child) { border-bottom: 0; }
+}
+
 html {
   overflow-y: scroll;
 }
@@ -401,6 +437,11 @@ html {
   .header-search { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
   .site-nav { grid-column: 2; justify-self: end; }
 }
+@media (max-width: 767px) {
+  .site-header-row .site-nav { display: contents; }
+  .site-nav .nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  .site-nav #contribute { grid-column: 2; grid-row: 1; justify-self: end; }
+}
 @media (max-width: 576px) {
   .site-header-row { grid-template-columns: auto minmax(0, 1fr); gap: .5rem; padding: .5rem 0; }
   .site-brand img { width: 34px; height: 34px; }
@@ -420,4 +461,61 @@ html {
   .footer-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .footer-actions .btn-primary { grid-column: span 2; }
   .duplicate-heading { display: grid; }
+}
+
+#nav-servers .emoji-layout-toggle span { display: inline; }
+#server-dashboard { font-variant-numeric: tabular-nums; }
+.server-metrics {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background: #292f38;
+  border: 1px solid #444c58;
+  border-radius: .5rem;
+  padding: .65rem;
+  gap: .5rem;
+  text-align: center;
+}
+.server-metrics dt { font-size: .8rem; color: #bdc7d7; }
+.server-metrics dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
+#server-dashboard table { table-layout: fixed; font-size: .875rem; vertical-align: middle; }
+#server-dashboard tr > * { padding: .3rem .5rem; }
+#server-dashboard tr > :first-child { width: 25%; overflow-wrap: anywhere; }
+#server-dashboard tr > :is(:nth-child(2), :nth-child(3)) { width: 5rem; text-align: right; }
+#server-dashboard tr > :last-child { padding-left: 1rem; }
+#server-dashboard tbody tr:first-child > * {
+  background: #303b55;
+  color: #dfebff;
+  font-weight: 700;
+  box-shadow: none;
+}
+.server-bars { display: flex; flex-wrap: wrap; gap: .3rem; }
+.server-bar {
+  display: grid;
+  justify-items: center;
+  width: 1.25rem;
+  font-size: .75rem;
+  line-height: 1.25;
+  cursor: help;
+  --fill: #87caff;
+}
+.server-bar.full { --fill: #2864c6; }
+.server-bar::before {
+  content: "";
+  width: .875rem;
+  height: 1.75rem;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--fill) var(--usage), #626b77 var(--usage));
+  margin-bottom: 2px;
+}
+.server-bar:focus-visible { outline: 2px solid #aab8ff; }
+@media (max-width: 991px) {
+  .server-metrics { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 575px) {
+  .server-metrics { grid-template-columns: repeat(2, 1fr); }
+  #server-dashboard table { font-size: .75rem; }
+  #server-dashboard tr > * { padding: .25rem .1rem; }
+  #server-dashboard tr > :first-child { width: 31%; }
+  #server-dashboard tr > :is(:nth-child(2), :nth-child(3)) { width: 3.2rem; }
+  #server-dashboard tr > :last-child { padding-left: .45rem; }
 }
