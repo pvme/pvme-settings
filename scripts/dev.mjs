@@ -71,22 +71,34 @@ export function createDevServer({ root = scriptRoot, host = '127.0.0.1' } = {}) 
 
 export function watchForChanges({ root = scriptRoot, reload, log = console.log } = {}) {
   const docs = path.join(root, 'docs'), catalogue = path.join(root, 'emojis', 'emojis_v2.json'), generator = path.join(root, 'scripts', 'recognition-generator.mjs');
-  let timer, rebuilding = false, pending = false;
-  const queue = task => { clearTimeout(timer); timer = setTimeout(async () => {
-    if (rebuilding) { pending = true; return; }
+  const pending = new Map();
+  let timer, rebuilding = false;
+  const flush = async () => {
+    if (rebuilding || !pending.size) return;
     rebuilding = true;
-    try { await task(); reload(); }
-    catch (error) { log(`Local rebuild failed: ${error.message}`); }
-    finally { rebuilding = false; if (pending) { pending = false; queue(task); } }
-  }, 100); };
-  const fullBuild = () => queue(async () => { await buildSite({ root }); log('Rebuilt generated catalogue and matching assets.'); });
+    const tasks = [...pending.values()];
+    pending.clear();
+    try {
+      for (const task of tasks) {
+        try { await task(); }
+        catch (error) { log(`Local rebuild failed: ${error.message}`); }
+      }
+      reload();
+    } finally {
+      rebuilding = false;
+      if (pending.size) schedule();
+    }
+  };
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(flush, 100); };
+  const queue = (key, task) => { pending.set(key, task); schedule(); };
+  const fullBuild = () => queue(catalogue, async () => { await buildSite({ root }); log('Rebuilt generated catalogue and matching assets.'); });
   const docsWatcher = watch(docs, { recursive: true }, (_event, filename) => {
     if (!filename || filename.includes('assets') || filename.includes('node_modules')) return;
-    queue(async () => { await syncDocsChange(root, filename.toString()); log(`Updated ${filename}.`); });
+    queue(filename, async () => { await syncDocsChange(root, filename); log(`Updated ${filename}.`); });
   });
   const catalogueWatcher = watch(catalogue, fullBuild);
   const generatorWatcher = watch(generator, fullBuild);
-  return () => { clearTimeout(timer); docsWatcher.close(); catalogueWatcher.close(); generatorWatcher.close(); };
+  return () => { clearTimeout(timer); pending.clear(); docsWatcher.close(); catalogueWatcher.close(); generatorWatcher.close(); };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

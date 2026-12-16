@@ -1,4 +1,4 @@
-const capacity = 50;
+export const capacity = 50;
 const groupNames = ['Gear', 'Abilities', 'Ammo', 'Combat Support', 'NPCs & Pets',
   'Items & Resources', 'Miscellaneous', 'Reserved Servers'];
 
