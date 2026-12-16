@@ -2,146 +2,175 @@
   "servers": [
     {
       "server": "1",
+      "guild_id": "867127900331704341",
       "url": "https://discord.gg/rctWwxNshD",
       "name": "Emoji storage 1"
     },
     {
       "server": "2",
+      "guild_id": "867127985614356530",
       "url": "https://discord.gg/JJzF8Fzd5y",
       "name": "Emoji storage 2"
     },
     {
       "server": "3",
+      "guild_id": "867127922754453574",
       "url": "https://discord.gg/2hBZKznkVs",
       "name": "Emoji storage 3"
     },
     {
       "server": "4",
+      "guild_id": "583428346961068034",
       "url": "https://discord.gg/hrsd9nP7ac",
       "name": "Emoji storage 4"
     },
     {
       "server": "5",
+      "guild_id": "1214698636357926963",
       "url": "https://discord.gg/5rrN7Vfnjy",
       "name": "Emoji storage 5"
     },
     {
       "server": "6",
+      "guild_id": "867127946879434752",
       "url": "https://discord.gg/efK9udaPW5",
       "name": "Emoji storage 6"
     },
     {
       "server": "7",
+      "guild_id": "556586849863467070",
       "url": "https://discord.gg/ehRdc6EP2y",
       "name": "Emoji storage 7"
     },
     {
       "server": "8",
+      "guild_id": "554337102171734027",
       "url": "https://discord.gg/yF6qEghN8g",
       "name": "Emoji storage 8"
     },
     {
       "server": "9",
+      "guild_id": "556581817462030366",
       "url": "https://discord.gg/fmM2TbngUa",
       "name": "Emoji storage 9"
     },
     {
       "server": "10",
+      "guild_id": "643111863751802910",
       "url": "https://discord.gg/Kxb2VHqUN4",
       "name": "Emoji storage 10"
     },
     {
       "server": "11",
+      "guild_id": "867128163141419038",
       "url": "https://discord.gg/s5RJtenWFE",
       "name": "Emoji storage 11"
     },
     {
       "server": "12",
+      "guild_id": "556592010048438273",
       "url": "https://discord.gg/rWm9zKMzws",
       "name": "Emoji storage 12"
     },
     {
       "server": "13",
+      "guild_id": "477178809897189377",
       "url": "https://discord.gg/4zPux5ZYPR",
       "name": "Emoji storage 13"
     },
     {
       "server": "14",
+      "guild_id": "1166001150869389422",
       "url": "https://discord.gg/tkCz7VbhDu",
       "name": "Emoji storage 14"
     },
     {
       "server": "15",
+      "guild_id": "580176624788439049",
       "url": "https://discord.gg/BjFNzcM8XV",
       "name": "Emoji storage 15"
     },
     {
       "server": "16",
+      "guild_id": "580177228852363283",
       "url": "https://discord.gg/Z3b7f8ZuGf",
       "name": "Emoji storage 16"
     },
     {
       "server": "17",
+      "guild_id": "580176319858475019",
       "url": "https://discord.gg/grB6y4umcX",
       "name": "Emoji storage 17"
     },
     {
       "server": "18",
+      "guild_id": "580177692771483649",
       "url": "https://discord.gg/RQK3RYhjE2",
       "name": "Emoji storage 18"
     },
     {
       "server": "19",
+      "guild_id": "867128100650221650",
       "url": "https://discord.gg/thJ5DEqtXc",
       "name": "Emoji storage 19"
     },
     {
       "server": "20",
+      "guild_id": "1214698635044978778",
       "url": "https://discord.gg/mJQF5bQpQV",
       "name": "Emoji storage 20"
     },
     {
       "server": "21",
+      "guild_id": "535531480974229505",
       "url": "https://discord.gg/juvwhufmjS",
       "name": "Emoji storage 21"
     },
     {
       "server": "22",
+      "guild_id": "1214698558347812994",
       "url": "https://discord.gg/dUQwCYRrud",
       "name": "Emoji storage 22"
     },
     {
       "server": "23",
+      "guild_id": "1214698565293834250",
       "url": "https://discord.gg/HB57jQ8t9c",
       "name": "Emoji storage 23"
     },
     {
       "server": "24",
+      "guild_id": "867128143944876072",
       "url": "https://discord.gg/FHTfRCBwU2",
       "name": "Emoji storage 24"
     },
     {
       "server": "25",
+      "guild_id": "535531508417691648",
       "url": "https://discord.gg/U8evchMGKY",
       "name": "Emoji storage 25"
     },
     {
       "server": "26",
+      "guild_id": "867128062478385203",
       "url": "https://discord.gg/e97TWdBJtf",
       "name": "Emoji storage 26"
     },
     {
       "server": "27",
+      "guild_id": "536250664431517706",
       "url": "https://discord.gg/hZ32VCNXZq",
       "name": "Emoji storage 27"
     },
     {
       "server": "28",
+      "guild_id": "923663701809180733",
       "url": "https://discord.gg/YVmRdGvCJC",
       "name": "Emoji storage 28"
     },
     {
       "server": "29",
+      "guild_id": "1214698362238935170",
       "url": "https://discord.gg/dtqQdvVeQK",
       "name": "Emoji storage 29"
     },
@@ -153,21 +182,25 @@
     },
     {
       "server": "31",
+      "guild_id": "583434258547474433",
       "url": "https://discord.gg/aXuaA7D35u",
       "name": "Emoji storage 31"
     },
     {
       "server": "32",
+      "guild_id": "535531534761852948",
       "url": "https://discord.gg/7zNDdyHnhG",
       "name": "Emoji storage 32"
     },
     {
       "server": "33",
+      "guild_id": "697222357105901628",
       "url": "https://discord.gg/7SFQU7qQSU",
       "name": "Emoji storage 33"
     },
     {
       "server": "34",
+      "guild_id": "583435507233456158",
       "url": "https://discord.gg/j5tqGU5euu",
       "name": "Emoji storage 34"
     },
@@ -191,26 +224,31 @@
     },
     {
       "server": "38",
+      "guild_id": "867128044144951316",
       "url": "https://discord.gg/5aHfVfZYBE",
       "name": "Emoji storage 38"
     },
     {
       "server": "39",
+      "guild_id": "867128004933451786",
       "url": "https://discord.gg/tVZpetvGcE",
       "name": "Emoji storage 39"
     },
     {
       "server": "40",
+      "guild_id": "513193840455188490",
       "url": "https://discord.gg/Bn9xy2TscX",
       "name": "Emoji storage 40"
     },
     {
       "server": "41",
+      "guild_id": "513213071624372224",
       "url": "https://discord.gg/sEmu2zFFsT",
       "name": "Emoji storage 41"
     },
     {
       "server": "42",
+      "guild_id": "643161781589770270",
       "url": "https://discord.gg/TkcjaBUUFn",
       "name": "Emoji storage 42"
     },
@@ -222,31 +260,37 @@
     },
     {
       "server": "44",
+      "guild_id": "643170830167048192",
       "url": "https://discord.gg/YvNqvTtPuN",
       "name": "Emoji storage 44"
     },
     {
       "server": "45",
+      "guild_id": "643119277049643031",
       "url": "https://discord.gg/shbW8vBUeb",
       "name": "Emoji storage 45"
     },
     {
       "server": "46",
+      "guild_id": "643164021335261213",
       "url": "https://discord.gg/6pCsN8xVym",
       "name": "Emoji storage 46"
     },
     {
       "server": "47",
+      "guild_id": "866543606148104222",
       "url": "https://discord.gg/Y6zm4yJWgE",
       "name": "Emoji storage 47"
     },
     {
       "server": "48",
+      "guild_id": "867128026356777000",
       "url": "https://discord.gg/fJ4kYeywjG",
       "name": "Emoji storage 48"
     },
     {
       "server": "49",
+      "guild_id": "867128117432287283",
       "url": "https://discord.gg/4QWGjNS4DU",
       "name": "Emoji storage 49"
     },
@@ -258,16 +302,19 @@
     },
     {
       "server": "51",
+      "guild_id": "568983130749534220",
       "url": "https://discord.gg/Ahr3SSVaXu",
       "name": "Emoji storage 51"
     },
     {
       "server": "52",
+      "guild_id": "867128081197301770",
       "url": "https://discord.gg/4gqknz65Q9",
       "name": "Emoji storage 52"
     },
     {
       "server": "53",
+      "guild_id": "1214698374318661742",
       "url": "https://discord.gg/wrwXwPNPXg",
       "name": "Emoji storage 53"
     },
