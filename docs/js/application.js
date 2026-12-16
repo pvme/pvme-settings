@@ -39,6 +39,7 @@ function getEmojiServerTableData(emojisJSON) {
   for (const server of emojisJSON.servers) {
     servers[server.server] = {
       url: server.url,
+      categories: new Set(),
       emojis: []
     };
   }
@@ -51,7 +52,9 @@ function getEmojiServerTableData(emojisJSON) {
       });
 
       if (emoji.emoji_id && emoji.emoji_server in servers) {
-        servers[emoji.emoji_server].emojis.push(tableIcon(emoji));
+        const server = servers[emoji.emoji_server];
+        server.emojis.push(tableIcon(emoji));
+        server.categories.add(category.name);
       }
     }
   }

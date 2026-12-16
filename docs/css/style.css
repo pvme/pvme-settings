@@ -162,9 +162,63 @@
 }
 
 #table-servers { width: 100%; table-layout: fixed; }
-#table-servers th:first-child { width: 5rem; text-align: center; padding-inline: .75rem; }
-#table-servers tbody tr > * { padding-block: 1rem; vertical-align: middle; }
-#table-servers .server-icons { display: flex; flex-wrap: wrap; gap: .625rem .25rem; }
+#table-servers th:first-child { width: 13rem; }
+#table-servers tr > * { padding-inline: 1rem; }
+#table-servers tbody tr > * { padding-block: 1.125rem; vertical-align: middle; }
+#table-servers tbody th { border-inline-end: 1px solid var(--bs-border-color); }
+#table-servers .server-details {
+  display: flex;
+  flex-direction: column;
+  gap: .375rem;
+}
+#table-servers .server-details-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .375rem;
+}
+#table-servers .server-name { font-weight: 700; overflow-wrap: anywhere; }
+#table-servers .server-name.has-name .server-number {
+  display: block;
+  color: var(--bs-secondary-color);
+  font-size: .75rem;
+  font-weight: 500;
+}
+#table-servers .server-join {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--bs-secondary-color);
+  font-size: .75rem;
+}
+#table-servers .server-join:is(:hover, :focus-visible) { color: var(--bs-link-color); }
+#table-servers .server-capacity {
+  color: var(--bs-secondary-color);
+  font-size: .875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#table-servers .server-capacity-track {
+  height: .3125rem;
+  border-radius: 1rem;
+  background: var(--bs-border-color);
+}
+#table-servers .server-capacity-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #6b91cb;
+}
+#table-servers .nearly-full .server-capacity-fill { background: #c99747; }
+#table-servers .full .server-capacity-fill { background: #cf6569; }
+#table-servers .server-icons { display: flex; flex-wrap: wrap; gap: .75rem .625rem; }
+@media (max-width: 480px) {
+  #table-servers th:first-child { width: 9.5rem; }
+  #table-servers tr > * { padding-inline: .625rem; }
+  #table-servers .server-capacity { font-size: .75rem; }
+}
 
 #table-servers .disc-emoji {
   width: 1.75rem;
