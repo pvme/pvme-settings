@@ -2,6 +2,7 @@ import { fail, MAX_BODY } from './catalogue.mjs';
 import { appClient, repositoryConfig } from './github.mjs';
 import { validateEnvelope, submitBatch } from './submission.mjs';
 import { handleDiscord } from './discord.mjs';
+import { REGISTRY_UNAVAILABLE } from './server-registry.mjs';
 
 export function configured(env) {
   return env.LIVE_ENABLED === 'true' &&
@@ -39,8 +40,8 @@ export function createHandler({ env = process.env, request = fetch, getGithub = 
     } catch (error) {
       const status = error.status || 500;
       // Do not log request bodies, PNGs or credentials. Expose only these fixed operational reasons.
-      const botReason = error.message === 'Google identity verification is temporarily unavailable.' ? error.message
-        : error.message?.startsWith('BOT_EMOJI_GUILDS must ') ? 'Invalid BOT_EMOJI_GUILDS configuration.' : 'Authenticated bot request failed.';
+      const botReason = ['Google identity verification is temporarily unavailable.', REGISTRY_UNAVAILABLE].includes(error.message)
+        ? error.message : 'Authenticated bot request failed.';
       if (status >= 500 && (status !== 503 || botRoute)) console.error('Icon submission failed', { status, message: botRoute ? botReason : error.message });
       return res.status(status).json({ error: botRoute && status === 503 ? botReason : status >= 500 ? 'Submission could not finish. The service may need configuration; contact a maintainer before retrying.' : error.message });
     }

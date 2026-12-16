@@ -4,6 +4,7 @@ import { fail, MAX_BODY, validateBatch, appendEntries } from './catalogue.mjs';
 import { latest, REPO, BASE, PATH } from './github.mjs';
 import { validatePublicIcon } from './public-image.mjs';
 import { createCataloguePr, safeMarkdown } from './submission.mjs';
+import { loadServerRegistry } from './server-registry.mjs';
 
 export function discordTarget(env) {
   // Bot target is explicit server configuration, never a request body or browser Origin.
@@ -85,24 +86,17 @@ export async function verifyGoogleCaller(header, env, request = fetch) {
   if (!crypto.verify('RSA-SHA256', Buffer.from(pieces[0] + '.' + pieces[1]), key, Buffer.from(pieces[2], 'base64url'))) fail(401, 'Invalid caller signature.');
 }
 
-function emojiGuilds(env) {
-  let mapping;
-  try { mapping = JSON.parse(env.BOT_EMOJI_GUILDS); } catch { fail(503, 'BOT_EMOJI_GUILDS must be a JSON object mapping server numbers to guild IDs.'); }
-  if (!mapping || typeof mapping !== 'object' || Array.isArray(mapping) || !Object.keys(mapping).length || Object.entries(mapping).some(([number, guild]) => !/^[1-9]\d*$/.test(number) || !Number.isSafeInteger(Number(number)) || !snowflake(guild))) fail(503, 'BOT_EMOJI_GUILDS must map positive server numbers to Discord guild IDs.');
-  return mapping;
-}
-
-export function validateDiscordEnvelope(body, env) {
+export async function validateDiscordEnvelope(body, env, request) {
   if (!exactKeys(body, ['item', 'emoji_id', 'emoji_server', 'guild_id', 'submitter']) || !snowflake(body.emoji_id) || !Number.isSafeInteger(body.emoji_server) || body.emoji_server < 1 || !snowflake(body.guild_id)) fail(400, 'Invalid Discord submission.');
-  const mapping = emojiGuilds(env);
-  if (mapping[String(body.emoji_server)] !== body.guild_id) fail(403, 'Emoji server is not authorised.');
+  const mapping = await loadServerRegistry(request);
+  if (mapping.get(String(body.emoji_server)) !== body.guild_id) fail(403, 'Emoji server is not authorised.');
   const actor = body.submitter;
   if (!exactKeys(actor, ['id', 'username', 'guildId', 'applicationId']) || !snowflake(actor.id) || actor.applicationId !== env.BOT_APPLICATION_ID || actor.guildId !== env.BOT_COMMAND_GUILD_ID || typeof actor.username !== 'string' || !actor.username.trim() || actor.username.length > 80 || /[\x00-\x1f\x7f]/.test(actor.username)) fail(400, 'Invalid bot-verified Discord submitter.');
 }
 
 export async function submitDiscord(body, { env, github, request = fetch }) {
   const target = discordTarget(env);
-  validateDiscordEnvelope(body, env);
+  await validateDiscordEnvelope(body, env, request);
   const source = await latest(github, target);
   const items = validateBatch([body.item], JSON.parse(source.text), { allowMissingImage: true });
   if (!JSON.parse(source.text).servers.some(server => server.server === String(body.emoji_server))) fail(400, 'Unknown catalogue emoji server number.');
@@ -128,10 +122,10 @@ export async function handleDiscord(req, res, { env, request, getGithub }) {
   if (env.BOT_ENABLED !== 'true') fail(503, 'Bot catalogue integration is disabled.');
   await verifyGoogleCaller(req.get('authorization'), env, request);
   if (!snowflake(env.BOT_APPLICATION_ID) || !snowflake(env.BOT_COMMAND_GUILD_ID)) fail(503, 'Bot identity configuration is missing.');
-  emojiGuilds(env);
   const target = discordTarget(env);
   const path = req.path.replace(/\/$/, '');
   if (req.method === 'GET' && path === '/bot/catalogue') {
+    await loadServerRegistry(request);
     const source = await latest(await getGithub(target), target);
     JSON.parse(source.text); // Validate JSON, but send the original digits and formatting.
     return res.type('application/json').send(source.text);
@@ -139,6 +133,6 @@ export async function handleDiscord(req, res, { env, request, getGithub }) {
   if (req.method !== 'POST' || path !== '/bot/submit') fail(404, 'Route not found.');
   if (!/^application\/json(?:;|$)/i.test(req.get('content-type') || '')) fail(415, 'Send JSON.');
   if ((req.rawBody?.length || Buffer.byteLength(JSON.stringify(req.body || {}))) > MAX_BODY) fail(413, 'Submission is too large.');
-  validateDiscordEnvelope(req.body, env);
+  await validateDiscordEnvelope(req.body, env, request);
   return res.status(201).json(await submitDiscord(req.body, { env, github: await getGithub(target), request }));
 }
