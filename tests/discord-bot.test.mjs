@@ -8,12 +8,20 @@ import http from 'node:http';
 import https from 'node:https';
 import { submitDiscord, verifyGoogleCaller, discordTarget } from '../docs/cloud-functions/emoji-pr/discord.mjs';
 import { appendEntries, validateBatch } from '../docs/cloud-functions/emoji-pr/catalogue.mjs';
+import { loadServerRegistry, REGISTRY_URL } from '../docs/cloud-functions/emoji-pr/server-registry.mjs';
 import { createHandler } from '../docs/cloud-functions/emoji-pr/index.mjs';
 const deny = () => { throw new Error('Network forbidden in bot integration tests'); };
 globalThis.fetch = deny; net.Socket.prototype.connect = deny; http.request = deny; https.request = deny;
-const env = { BOT_AUDIENCE: 'https://example.invalid/function', BOT_CALLER_EMAIL: 'bot@example.iam.gserviceaccount.com', GITHUB_REPOSITORY: 'pvme/pvme-settings', BOT_ENABLED: 'true', BOT_APPLICATION_ID: '100000000000000001', BOT_COMMAND_GUILD_ID: '100000000000000002', BOT_EMOJI_GUILDS: '{"1":"100000000000000003"}' };
+const env = { BOT_AUDIENCE: 'https://example.invalid/function', BOT_CALLER_EMAIL: 'bot@example.iam.gserviceaccount.com', GITHUB_REPOSITORY: 'pvme/pvme-settings', BOT_ENABLED: 'true', BOT_APPLICATION_ID: '100000000000000001', BOT_COMMAND_GUILD_ID: '100000000000000002' };
 const body = () => ({ item: { name: 'New item', id: 'new-item', category: 'Items', id_aliases: ['alias'] }, emoji_id: '1234567890123456789', emoji_server: 1, guild_id: '100000000000000003', submitter: { id: '100000000000000004', username: 'user*name', guildId: env.BOT_COMMAND_GUILD_ID, applicationId: env.BOT_APPLICATION_ID } });
 const text = () => JSON.stringify({ servers: [{ server: '1', url: 'unused invite' }], categories: [{ name: 'Items', emojis: [{ name: 'Old item', id: 'old', emoji_id: 'KEEP_EXACT' }] }] }, null, 2).replace('"KEEP_EXACT"', '987654321098765432');
+const registry = { servers: [{ server: '1', guild_id: body().guild_id }] };
+const registryResponse = (value = registry) => Response.json(value);
+const botFetch = async url => {
+  if (url === 'https://www.googleapis.com/oauth2/v3/certs') return certificates();
+  assert.equal(url, REGISTRY_URL);
+  return registryResponse();
+};
 function githubHarness(snapshots = [text()], repo = env.GITHUB_REPOSITORY) {
   const writes = []; let reads = 0;
   const github = async (path, { method = 'GET', body: value } = {}) => {
@@ -48,7 +56,7 @@ test('Discord append keeps exact numeric snowflakes, optional omissions, categor
 test('bot PR reuses App workflow, current tree, master base, exact entry and verified submitter', async () => {
   const concurrent = text().replace('Old item', 'Unrelated concurrent rename');
   const h = githubHarness([text(), concurrent]);
-  const result = await submitDiscord(body(), { env, github: h.github });
+  const result = await submitDiscord(body(), { env, github: h.github, request: botFetch });
   assert.match(result.url, /\/pull\/123$/);
   const tree = h.writes.find(write => write.path.endsWith('/git/trees')).value;
   assert.equal(tree.base_tree, 'tree-base1'); assert.equal(tree.tree.length, 1); assert.equal(tree.tree[0].path, 'emojis/emojis_v2.json'); assert.match(tree.tree[0].content, /Unrelated concurrent rename/);
@@ -61,7 +69,7 @@ test('GitHub failures propagate without automatic retries or recovery lookups', 
   for (const step of ['/git/trees', '/git/commits', '/git/refs', '/pulls']) {
     const h = githubHarness(); let attempts = 0;
     const github = async (path, options = {}) => { if (options.method === 'POST' && path.endsWith(step)) { attempts++; throw new Error('GitHub unavailable'); } return h.github(path, options); };
-    await assert.rejects(submitDiscord(body(), { env, github }), /GitHub unavailable/);
+    await assert.rejects(submitDiscord(body(), { env, github, request: botFetch }), /GitHub unavailable/);
     assert.equal(attempts, 1);
   }
 });
@@ -69,14 +77,14 @@ test('GitHub failures propagate without automatic retries or recovery lookups', 
 test('duplicates introduced during validation abort before writes; exact duplicate Discord IDs also reject', async () => {
   for (const changed of [text().replace('"id": "old"', '"id": "alias"'), text().replace('987654321098765432', '1234567890123456789')]) {
     const h = githubHarness([text(), changed]);
-    await assert.rejects(submitDiscord(body(), { env, github: h.github }), /already exists/); assert.equal(h.writes.length, 0);
+    await assert.rejects(submitDiscord(body(), { env, github: h.github, request: botFetch }), /already exists/); assert.equal(h.writes.length, 0);
   }
 });
 
 test('server rejects unknown destinations, spoofed app/command guild, arbitrary fields and invalid metadata', async () => {
   for (const mutate of [b => { b.guild_id = '100000000000000099'; }, b => { b.submitter.applicationId = 'other'; }, b => { b.submitter.guildId = 'other'; }, b => { b.repo = 'attacker/repo'; }, b => { b.emoji_id = 123; }, b => { b.item.preset_type = 'relic'; b.item.preset_slot = 1; }, b => { b.item.id_aliases = Array(11).fill('x'); }, b => { b.item.category = 'missing'; }]) {
     const b = body(); mutate(b); const h = githubHarness();
-    await assert.rejects(submitDiscord(b, { env, github: h.github })); assert.equal(h.writes.length, 0);
+    await assert.rejects(submitDiscord(b, { env, github: h.github, request: botFetch })); assert.equal(h.writes.length, 0);
   }
 });
 
@@ -96,7 +104,7 @@ function response() { return { code: 200, headers: {}, set(name, value) { this.h
 
 test('configured bot routes reject unauthorised callers before App access and ignore browser Origin', async () => {
   let appCalls = 0;
-  const handler = createHandler({ env, request: certificates, getGithub: () => { appCalls++; throw new Error('must not call'); } });
+  const handler = createHandler({ env, request: botFetch, getGithub: () => { appCalls++; throw new Error('must not call'); } });
   for (const authorization of ['', 'Bearer invalid.token.value', bearer({ ...claims, email: 'other@example.iam.gserviceaccount.com' })]) {
     const res = response(); await handler(request('/bot/submit', body(), authorization), res);
     assert.equal(res.code, 401); assert.equal(appCalls, 0);
@@ -122,6 +130,7 @@ test('complete hosted-image/preset metadata is validated and appended through th
   const h = githubHarness(); let images = 0;
   const handler = createHandler({ env, getGithub: async () => h.github, request: async (url, options) => {
     if (url === 'https://www.googleapis.com/oauth2/v3/certs') return certificates();
+    if (url === REGISTRY_URL) return registryResponse();
     assert.equal(url, b.item.image_url); assert.equal(options.redirect, 'error'); images++; return new Response(bytes);
   } });
   const res = response(); await handler(request('/bot/submit', b), res);
@@ -136,7 +145,7 @@ test('private repository routing fails closed and staging never calls production
   const h = githubHarness([text()], 'rsnx222/pvme-settings'); const paths = [];
   const github = (path, options) => { paths.push(path); return h.github(path, options); };
   const res = response();
-  await createHandler({ env: { ...env, GITHUB_REPOSITORY: 'rsnx222/pvme-settings' }, request: certificates, getGithub: async target => { assert.equal(target.repo, 'rsnx222/pvme-settings'); return github; } })(request(), res);
+  await createHandler({ env: { ...env, GITHUB_REPOSITORY: 'rsnx222/pvme-settings' }, request: botFetch, getGithub: async target => { assert.equal(target.repo, 'rsnx222/pvme-settings'); return github; } })(request(), res);
   assert.equal(res.code, 201); assert.equal(res.value.url, 'https://github.com/rsnx222/pvme-settings/pull/123');
   assert.ok(paths.length > 0); assert.ok(paths.every(path => path.startsWith('/repos/rsnx222/pvme-settings/')));
   assert.equal(h.writes.find(write => write.path.endsWith('/pulls')).value.base, 'master');
@@ -150,13 +159,13 @@ test('actual legacy string-valued catalogue ID is rejected exactly before writes
   assert.ok(legacy); const b = body(); b.emoji_id = legacy.emoji_id;
   b.item = { name: 'Legacy snowflake audit regression', id: 'legacy_snowflake_audit_regression', category: catalogue.categories[0].name, id_aliases: [] };
   const h = githubHarness([legacyText]);
-  await assert.rejects(submitDiscord(b, { env, github: h.github }), /Discord emoji ID already exists/);
+  await assert.rejects(submitDiscord(b, { env, github: h.github, request: botFetch }), /Discord emoji ID already exists/);
   assert.equal(h.writes.length, 0);
 });
 
 test('bot catalogue HTTP response preserves exact numeric and quoted snowflakes as original JSON', async () => {
   const source = text().replace('987654321098765432', '1569731936992108644').replace('\"emojis\": [', '\"emojis\": [{\"name\":\"Legacy\",\"id\":\"legacy\",\"emoji_id\":\"854475441946230855\",\"emoji_server\":1},'); const h = githubHarness([source]);
-  const res = response(); await createHandler({ env, request: certificates, getGithub: async () => h.github })(request('/bot/catalogue'), res);
+  const res = response(); await createHandler({ env, request: botFetch, getGithub: async () => h.github })(request('/bot/catalogue'), res);
   assert.equal(res.code, 200); assert.equal(res.contentType, 'application/json'); assert.equal(res.value, source);
   assert.match(res.value, /1569731936992108644/); assert.equal(h.writes.length, 0);
 });
@@ -165,14 +174,86 @@ test('invalid bot mapping fails clearly and infrastructure errors use sanitised 
   const logs = []; const originalError = console.error; console.error = (...args) => logs.push(args);
   try {
     let appCalls = 0;
-    for (const mapping of ['null', '[]', '{}', '{"1":"not-a-guild"}', '{"0":"100000000000000003"}', 'invalid JSON']) {
-      const res = response(); await createHandler({ env: { ...env, BOT_EMOJI_GUILDS: mapping }, request: certificates, getGithub: () => { appCalls++; } })(request(), res);
-      assert.equal(res.code, 503); assert.equal(appCalls, 0); assert.match(res.value.error, /BOT_EMOJI_GUILDS/);
+    const invalidResponses = [
+      () => new Response('invalid JSON'),
+      () => new Response('', { status: 503 }),
+      () => { throw new Error('PRIVATE_PROVIDER_SECRET'); },
+      ...[null, {}, { servers: [] }, { servers: {} }, { servers: [{ server: '1' }] },
+        ...['not-a-guild', null, Number(body().guild_id), '18446744073709551616'].map(guild_id =>
+          ({ servers: [...registry.servers, { server: '2', guild_id }] })),
+        ...['0', 2, '1', '9007199254740992'].map(server =>
+          ({ servers: [...registry.servers, { server, guild_id: '100000000000000005' }] })),
+        { servers: [...registry.servers, { server: '2', guild_id: body().guild_id }] }
+      ].map(value => () => registryResponse(value))
+    ];
+    for (const upstream of invalidResponses) {
+      const read = url => url === REGISTRY_URL ? upstream() : certificates();
+      for (const path of ['/bot/submit', '/bot/catalogue']) {
+        const res = response();
+        await createHandler({ env, request: read, getGithub: () => { appCalls++; } })(request(path), res);
+        assert.equal(res.code, 503);
+        assert.equal(appCalls, 0);
+        assert.match(res.value.error, /Production emoji server registry/);
+      }
     }
     const res = response(); await createHandler({ env, request: async () => { throw new Error('Bearer PRIVATE_PROVIDER_SECRET'); }, getGithub: () => { appCalls++; } })(request(), res);
     assert.equal(res.code, 503); assert.equal(appCalls, 0); assert.ok(logs.length > 0); assert.match(res.value.error, /temporarily unavailable/);
     assert.doesNotMatch(JSON.stringify(logs), /PRIVATE_PROVIDER_SECRET|Bearer/);
   } finally { console.error = originalError; }
+});
+
+test('catalogue resolves all 60 storage servers to unique string guild IDs, including reserved servers', async () => {
+  const catalogue = JSON.parse(readFileSync(new URL('../emojis/emojis_v2.json', import.meta.url), 'utf8'));
+  const mapping = await loadServerRegistry(async () => registryResponse(catalogue));
+  const used = new Set(catalogue.categories.flatMap(category => category.emojis.map(icon => String(icon.emoji_server))));
+  assert.equal(mapping.size, catalogue.servers.length);
+  assert.equal(new Set(mapping.values()).size, mapping.size);
+  for (let number = 1; number <= 60; number++) assert.equal(typeof mapping.get(String(number)), 'string');
+  for (const server of catalogue.servers) assert.equal(mapping.get(server.server), server.guild_id);
+  for (const number of ['55', '56', '57', '58', '59', '60']) {
+    assert.ok(mapping.has(number));
+    assert.equal(used.has(number), false);
+  }
+});
+
+test('cache shares concurrent loads, expires, fails closed and picks up renumbering and additions', async () => {
+  const clock = Date.now;
+  let time = clock();
+  Date.now = () => time;
+  let upstream = registry;
+  let reads = 0;
+  const read = async url => {
+    if (url !== REGISTRY_URL) return certificates();
+    reads++;
+    return upstream ? registryResponse(upstream) : new Response('', { status: 502 });
+  };
+  try {
+    const [first, second] = await Promise.all([loadServerRegistry(read), loadServerRegistry(read)]);
+    assert.equal(first, second);
+    assert.equal(reads, 1);
+    time += 299_999;
+    upstream = null;
+    assert.equal((await loadServerRegistry(read)).get('1'), body().guild_id);
+    assert.equal(reads, 1);
+    time++;
+    await assert.rejects(loadServerRegistry(read), { status: 503 });
+    assert.equal(reads, 2);
+
+    const added = '100000000000000005';
+    upstream = { servers: [{ server: '2', guild_id: body().guild_id }, { server: '3', guild_id: added }] };
+    const h = githubHarness([text().replace('"server": "1"', '"server": "3"')]);
+    const handler = createHandler({ env, request: read, getGithub: async () => h.github });
+    const old = response();
+    await handler(request(), old);
+    assert.equal(old.code, 403);
+    assert.equal(h.writes.length, 0);
+    assert.equal((await loadServerRegistry(read)).get('2'), body().guild_id);
+    const fresh = response();
+    await handler(request('/bot/submit', { ...body(), emoji_server: 3, guild_id: added }), fresh);
+    assert.equal(fresh.code, 201);
+    assert.equal(h.writes.length, 4);
+    assert.equal(reads, 3);
+  } finally { Date.now = clock; }
 });
 
 test('public web submission keeps its normal PR and cannot supply Discord-specific fields', async () => {

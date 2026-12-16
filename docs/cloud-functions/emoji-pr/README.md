@@ -45,10 +45,30 @@ The deployment stays public for the website; IAM does not isolate bot routes. Bo
 - `BOT_ENABLED=true` after review; unset/false disables bot routes
 - `BOT_AUDIENCE`: function base URL; `BOT_CALLER_EMAIL`: authorised service account
 - `BOT_APPLICATION_ID`, `BOT_COMMAND_GUILD_ID`: expected Discord application/source guild
-- `BOT_EMOJI_GUILDS`: JSON object mapping positive server numbers to Discord guild IDs
 - `GITHUB_REPOSITORY`: explicit bot target, staging `rsnx222/pvme-settings` or production `pvme/pvme-settings`; browser Origin and payloads cannot select it
 
+Both bot routes require a valid registry from the [published production catalogue](https://raw.githubusercontent.com/pvme/pvme-settings/refs/heads/master/emojis/emojis_v2.json), including when the PR target is staging. The registry uses the top-level `servers` array. Rows with a string `guild_id` can authorise uploads even when the server has no catalogue emoji entries. Invite-only rows remain in the catalogue. The bot selects the destination and checks Discord capacity before submitting. The function checks that the submitted server number maps to the exact guild ID and that the number exists in the target catalogue.
+
+Each warm function instance caches the validated mapping for five minutes. The first request after expiry refreshes it, and concurrent callers share the refresh. Fetch failures, malformed JSON and invalid registries return HTTP 503 when the cache is absent or expired. A valid registry that lacks the requested server/guild pair results in HTTP 403 on submission.
+
 Test staging first. The bot must renew short-lived caller tokens and accept only PR URLs from the configured repository. Submissions edit only `emojis/emojis_v2.json` on unique PR branches targeting master, without direct writes or automatic merging. Check for a PR before retrying uncertain failures.
+
+### Deploy the registry change and remove the legacy variable
+
+1. From the repository root, run the local checks below. Confirm the published mapping and compare it with the destinations the bot is expected to use. For staging, confirm those logical numbers also exist on the staging target branch. This registry check performs a public HTTPS read only.
+
+   ```sh
+   node --input-type=module -e "import { loadServerRegistry } from './docs/cloud-functions/emoji-pr/server-registry.mjs'; console.table(Object.fromEntries(await loadServerRegistry()));"
+   ```
+
+2. Securely retain the previous source revision and runtime configuration for rollback. Inspect the deployed configuration with the command below. Keep its output private.
+
+   ```sh
+   gcloud functions describe submit-emojis --gen2 --project=pvmebackend --region=europe-west1
+   ```
+
+3. Prepare a complete runtime YAML outside the source directory, preserving the current web and bot settings, and omit `BOT_EMOJI_GUILDS`. Use the deploy command above from the repository root with that YAML and the confirmed secret binding. `--env-vars-file` replaces the existing runtime environment variables, so this removes the legacy variable when the new code is deployed. Keep the variable available in the saved rollback configuration if restoring the previous source. [Google Cloud CLI deployment reference](https://docs.cloud.google.com/sdk/gcloud/reference/functions/deploy)
+4. Once deployment succeeds, repeat `gcloud functions describe` and verify the legacy variable is absent from `serviceConfig.environmentVariables` and the expected bot and secret settings are present. Smoke-test the public `GET /config` with the production Origin and authenticated `GET /bot/catalogue` with the bot caller's identity token. Both are read-only.
 
 ## Local checks
 
