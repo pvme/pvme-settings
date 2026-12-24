@@ -602,7 +602,8 @@
         { "id": "1510381980691202201", "name": "500% Solo Zamorak (Ranged)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/zamorak/zamorak-ranged-500.txt"] },
         { "id": "1510525421295370350", "name": "1000% Solo Zamorak Ranged-Melee (Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/zamorak/zamorak-1000-ranged-melee-solo.txt"] },
         { "id": "1510821416180908074", "name": "1000% Group Zamorak Ranged-Melee (Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/zamorak/zamorak-1000-ranged-melee-group.txt"] },
-        { "id": "1518607173943562402", "name": "2000% Group Zamorak Ranged-Melee (Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/zamorak/zamorak-2000-ranged-melee-group.txt"] }
+        { "id": "1518607173943562402", "name": "2000% Group Zamorak Ranged-Melee (Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/zamorak/zamorak-2000-ranged-melee-group.txt"] },
+        { "id": "1585759187600679053", "name": "2000% Solo Zamorak Melee-Ranged (Hybrid)", "type": "public_thread", "publisherManaged": true, "files": ["rs3-full-boss-guides/zamorak/zamorak-2000-melee-ranged-solo.txt"] }
       ] }
     ] }
   ],
